@@ -23,11 +23,90 @@ license is included in the section entitled <span
  href="GnuCopyright.htm" target="_self">GNU Free Documentation
 License</a></span>".
 </p>
-<p>September 03, 2009<br>
+<p>November 01, 2009<br>
 </p>
 <hr style="width: 100%; height: 2px;">
 <p><strong><br>
-</strong><strong>2009-09-03 Shorewall 4.4.2</strong></p>
+</strong><strong>2009-11-01 Shorewall 4.4.3</strong></p>
+<pre><strong><span style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">          P R O B L E M S   C O R R E C T E D   I N   4 . 4 . 3</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">1.  Previously, if 'routeback' was specified in /etc/shorewall/routestopped:</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">    a) 'shorewall check' produced an internal error</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    b) The 'routeback' option didn't work</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">2)  If an alias IP address was added and RETAIN_ALIASES=No in</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    shorewall.conf, then a compiler internal error resulted.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">3)  Previously, the generated script would try to detect the values</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    for all run-time variables (such as IP addresses), regardless of</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    what command was being executed. Now, this information is only</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    detected when it is needed.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">4)  Nested zones where the parent zone was defined by a wildcard</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    interface (name ends with +) in /etc/shorewall/interfaces did</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    not work correctly in some cases.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">5)  IPv4 addresses embedded in IPv6 (e.g., ::192.168.1.5) were</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    incorrectly reported as invalid.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">6)  Under certain circumstances, optional providers were not detected</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    as being usable.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">    Additionally, the messages issued when an optional provider was not</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    usable were confusing; the message intended to be issued when the</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    provider shared an interface ("WARNING: Gateway &lt;gateway&gt; is not</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    reachable -- Provider &lt;name&gt; (&lt;number&gt;) not Added") was being</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    issued when the provider did not share an interface. Similarly, the</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    message intended to be issued when the provider did not share an</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    interface ("WARNING: Interface &lt;interface&gt; is not usable --</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    Provider &lt;name&gt; (&lt;number&gt;) not Added") was being issued when the</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    provider did share an interface.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">             K N O W N   P R O B L E M S   R E M A I N I N G</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">None.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">                N E W   F E A T U R E S   I N   4 . 4 . 3</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">----------------------------------------------------------------------------</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">1)  On Debian systems, a default installation will now set</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    INITLOG=/dev/null in /etc/default/shorewall. In all configurations,</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    the default values for the log variables are changed to:</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">        STARTUP_LOG=/var/log/shorewall-init.log</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">        LOG_VERBOSITY=2</span><br
+ style="font-weight: normal;"><span style="font-weight: bold;"><br></span><span
+ style="font-weight: normal;">    The effect is much the same as the old defaults, with the exception </span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    that:</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">        a) Start, stop, etc. commands issued through /sbin/shorewall</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">           will be logged.</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">        b) Logging will occur at maximum verbosity.</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">        c) Log entries will be date/time stamped.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">    On non-Debian systems, new installs will now log all Shorewall </span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    commands to /var/log/shorewall-init.log.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">2)  A new TRACK_PROVIDERS option has been added in shorewall.conf.</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    The value of this option becomes the default for the 'track'</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    provider option in /etc/shorewall/providers.</span><br
+ style="font-weight: normal;"><br style="font-weight: normal;"><span
+ style="font-weight: normal;">3)  A new 'limit' option has been added to</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    /etc/shorewall/tcclasses. This option specifies the number of</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    packets that are allowed to be queued within the class. Packets</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    exceeding this limit are dropped. The default value is 127 which is</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    the value that earlier versions of Shorewall used.  The option is</span><br
+ style="font-weight: normal;"><span style="font-weight: normal;">    ignored with a warning if the 'pfifo' option has been specified.</span><br
+ style="font-weight: normal;"></strong></pre>
+<pre><strong>2009-10-02 Shorewall 4.4.2</strong></pre>
+<p></p>
+<p><strong></strong></p>
 <p><strong></strong></p>
 <pre>----------------------------------------------------------------------------<br>          P R O B L E M S   C O R R E C T E D   I N   4 . 4 . 2<br>----------------------------------------------------------------------------<br><br>1)  Detection of Persistent SNAT was broken in the rules compiler. <br><br>2)  Initialization of the compiler's chain table was occurring before <br>    shorewall.conf had been read and before the capabilities had been<br>    determined. This could lead to incorrect rules and Perl runtime<br>    errors.<br><br>3)  The 'shorewall check' command previously did not detect errors in<br>    /etc/shorewall/routestopped.<br><br>4)  In earlier versions, if a file with the same name as a built-in<br>    action were present in the CONFIG_PATH, then the compiler would<br>    process that file like it was an extension script.<br><br>    The compiler now ignores the presence of such files.<br><br>5)  Several configuration issues which previously produced an error or<br>    warning are now handled differently.<br><br>    a)  MAPOLDACTIONS=Yes and MAPOLDACTIOSN= in shorewall.conf are now<br>        handled as they were by the old shell-based compiler. That is,<br>        they cause pre-3.0 built-in actions to be mapped automatically<br>        to the corresponding macro invocation.<br><br>    b)  SAVE_IPSETS=Yes no longer produces a fatal error -- it is now a<br>        warning.<br><br>    c)  DYNAMIC_ZONES=Yes no longer produces a fatal error -- it is now<br>        a warning.<br><br>    d)  RFC1918_STRICT=Yes no loger produces a fatal error -- it is now<br>        a warning.<br><br>6)  Previously, it was not possible to specify an IP address range in<br>    ADDRESS column of /etc/shorewall/masq. Thanks go to Jessee Shrieve<br>    for the patch.<br><br>7)  The 'wait4ifup' script included for Debian compatibility now runs<br>    correctly with no PATH.<br><br>8)  The new per-IP LIMIT feature now works with ancient iptables<br>    releases (e.g., 1.3.5 as found on RHEL 5). This change required<br>    testing for an additional capability which means that those who use<br>    a capabilities file should regenerate that file after installing<br>    4.4.2.<br><br>9)  One unintended difference between Shorewall-shell and<br>    Shorewall-perl was that Shorewall-perl did not support the MARK<br>    column in action bodies. This has been corrected.<br><br>----------------------------------------------------------------------------<br>             K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>None.<br><br>----------------------------------------------------------------------------<br>                N E W   F E A T U R E S   I N   4 . 4 . 2<br>----------------------------------------------------------------------------<br><br>1)  Prior to this release, line continuation has taken precedence over <br>    #-style comments. This prevented us from doing the following:<br><br>            ACCEPT    net:206.124.146.176,\   #Gateway<br>                          206.124.146.177,\   #Mail<br>                          206.124.146.178\    #Server<br>                                              ...<br>    <br>    Now, unless a line ends with '\', any trailing comment is stripped<br>    off (including any white-space preceding the '#'). Then if the line<br>    ends with '\', it is treated as a continuation line as normal.<br><br>2)  Three new columns have been added to FORMAT-2 macro bodies.<br><br>          MARK<br>          CONNLIMIT<br>          TIME<br><br>    These three columns correspond to the similar columns in<br>    /etc/shorewall/rules and must be empty in macros invoked from an<br>    action.<br><br>3)  Accounting chains may now have extension scripts. Simply place your<br>    Perl script in the file /etc/shorewall/&lt;chain&gt; and when the<br>    accounting chain named &lt;chain&gt; is created, your script will be<br>    invoked.<br><br>    As usual, the variable $chainref will contain a reference to the<br>    chain's table entry.<br><br></pre>
 <p><strong>2009-09-03 Shorewall 4.4.1</strong><br>
