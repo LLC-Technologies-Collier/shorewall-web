@@ -38,7 +38,7 @@
   </tbody>
 </table>
 <p> </p>
-<hr><span style="font-weight: bold;">2009-12-12</span>
+<hr><span style="font-weight: bold;">2009-12-26</span>
 <h2><a name="Which"></a>Package Information</h2>
 <p><b>Before trying to install, we strongly urge you to read and print
 a
@@ -49,7 +49,7 @@ Guide</a> for the configuration that most closely matches your own.</b>
 <p>The documentation in both XML and HTML formats is available for
 download
 from the Download Sites listed in the<a href="#Sites"> table below</a>.</p>
-<p><font color="#ff0000"><b>NOTICE: There are three current Shorewall
+<p><font color="#ff0000"><b>NOTICE: There are four current Shorewall
 Release
 Series:</b></font></p>
 <ul>
@@ -60,7 +60,11 @@ this series to correct problems but usually don't make enhancements to
 it.&nbsp;</li>
   <li>The release included with Debian Etch is 4.0. We release updates
 to this series to correct security problems but usually don't make
-other changes to it. <span style="font-weight: bold;"></span> <strong></strong></li>
+other changes to it.</li>
+  <li>The Development series in 4.5.x. Chose this release if you want
+to help shake out the next Shorewall stable release. The Developement
+release is found in the 'development' directory on the download sites. <span
+ style="font-weight: bold;"></span> <strong></strong></li>
 </ul>
 For additional information, see this article about the <a
  href="ReleaseModel.html">Shorewall Release Model</a>.
@@ -165,7 +169,8 @@ configuration of the firewalls.</li>
 both of the compilers (Shorewall-shell and/or Shorewall-perl; <span
  style="font-weight: bold;">Shorewall-perl is highly recommended</span>),
 the
-Shorewall-common package and possibly the Shorewall6 package.</li>
+Shorewall-common
+package and possibly the Shorewall6 package.</li>
     <li>If you only have a single firewall, then that system should be
 your firewall system.</li>
     <li>If you have more than one firewall, you may wish to install one
@@ -189,7 +194,8 @@ appropriate Packages:</p>
 and would like a .deb
 package, Shorewall is included in the <a
  href="http://packages.debian.org/stable/net/">Debian Stable Branch</a>,
-the <a href="http://packages.debian.org/testing/net/">Debian
+the
+    <a href="http://packages.debian.org/testing/net/">Debian
 Testing Branch</a> and the <a
  href="http://packages.debian.org/unstable/net/">Debian
 Unstable Branch</a>. For new installations of Shorewall 4.0 and 4.2, it
@@ -200,7 +206,8 @@ rather than the shorewall package.<br>
 Additionally, packages for the current Debian
 stable release are available from the package maintainer's <a
  href="http://people.connexer.com/%7Eroberto/debian/">personal page</a>.
-Those packages are almost always more up-to-date than the ones in the
+Those
+packages are almost always more up-to-date than the ones in the
 Debian Stable Branch.<br>
   </li>
   <li>
@@ -235,8 +242,15 @@ installing the RPM.</li>
     <p style="margin-bottom: 0in;"><a href="http://www.mandriva.com"><span
  style="font-weight: bold;">Mandriva</span></a>
 users may install Shorewall using the command 'urpmi shorewall' ('urmpi
-shorewall6, etc.).</p>
+shorewall6, etc.).<br>
+    <br>
+    </p>
   </li>
+  <li><a style="font-weight: bold;" href="http://gentoo.org">Gentoo</a>
+users can install Shorewall using the command 'emerge shorewall'.<br>
+  </li>
+</ul>
+<ul>
   <li>
     <p style="margin-bottom: 0in;">Fabio Longarai provides a package
 for <b>OpenWRT</b> (Open firmware for Linksys® WRT54G). You can <a
@@ -251,7 +265,8 @@ for <b>OpenWRT</b> (Open firmware for Linksys® WRT54G). You can <a
     <p style="margin-bottom: 0in;">jMCg provides a package for <b>Arch
 Linux.</b> You can <a
  href="http://aur.archlinux.org/packages.php?do_Details=1&amp;ID=1563&amp;O=0&amp;L=0&amp;C=0&amp;K=shorewall&amp;SB=n&amp;PP=25&amp;do_MyPackages=0">download
-it from the Arch Linux site</a><br>
+it
+from the Arch Linux site</a><br>
     </p>
   </li>
   <li>
@@ -591,7 +606,8 @@ version 4.2.4.</blockquote>
 Beginning with Shorewall 4.3, the Shorewall project is migrating from
 SVN to Git. You may browse the <a
  href="http://shorewall.git.sourceforge.net/git/gitweb.cgi?p=shorewall;a=tree">Shorewall
-Git repository at Sourceforge</a>.<br>
+Git
+repository at Sourceforge</a>.<br>
 <br>
 You should download and use the latest Git version only <b>at your own
 risk</b> -- <strong>please do not attempt to install Shorewall from
