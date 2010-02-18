@@ -148,42 +148,50 @@ To summarize:
 <ul>
   <li>If you are installing <span style="font-weight: bold;">Shorewall
 4.4 or later</span>:</li>
-  <li><ul>
-    <li>On at least one system in your network, you must install the
+  <li>
+    <ul>
+      <li>On at least one system in your network, you must install the
 Shorewall package. If you need IPv6 firewalls then you must also
 install the Shorewall6 package.</li>
-    <li>If you have a single firewall, then that system should be your
+      <li>If you have a single firewall, then that system should be
+your
 firewall system.</li>
-    <li>If you have more than one firewall, you may wish to install
+      <li>If you have more than one firewall, you may wish to install
 Shorewall (and possibly Shorewall6) on a single <span
  style="font-style: italic;">administrative</span>
 system and install Shorewall-lite and/or Shorewall6-lite on the
 firewalls. Doing so will allow for centralized administration and
 configuration of the firewalls.</li>
-  </ul></li>
+    </ul>
+  </li>
   <li>If you are installing <span style="font-weight: bold;">Shorewall
 4.2 or earlier</span>:<br>
   </li>
-  <li><ul>
-    <li>On at least one system in your network, you must install one or
+  <li>
+    <ul>
+      <li>On at least one system in your network, you must install one
+or
 both of the compilers (Shorewall-shell and/or Shorewall-perl; <span
  style="font-weight: bold;">Shorewall-perl is highly recommended</span>),
 the
 Shorewall-common
 package and possibly the Shorewall6 package.</li>
-    <li>If you only have a single firewall, then that system should be
+      <li>If you only have a single firewall, then that system should
+be
 your firewall system.</li>
-    <li>If you have more than one firewall, you may wish to install one
+      <li>If you have more than one firewall, you may wish to install
+one
 or both of the compilers on a single <em>administrative</em> system
 and install Shorewall-lite and/or Shorewall6-lite on the firewalls.
 Doing so will allow for
 centralized administration and configuration of the firewalls.</li>
-    <li>When RPM is used to install Shorewall, the compiler
+      <li>When RPM is used to install Shorewall, the compiler
 (shorewall-shell
 and/or shorewall-perl) and shorewall-common must be installed in a
 single execution of the
 rpm utility.</li>
-  </ul></li>
+    </ul>
+  </li>
 </ul>
 <p>Here are the <a href="Install.htm">installation instructions</a>.</p>
 <h2><a name="Distros"></a>Distribution-specific Download Sites</h2>
@@ -323,7 +331,10 @@ using our public key <a
  href="https://lists.shorewall.net/shorewall.gpg.key">https://lists.shorewall.net/shorewall.gpg.key</a>
 </p>
 <dl>
-  <dd>
+  <dd>Note that each of the tarballs are available in both <span
+ style="font-weight: bold;">tgz</span> and <span
+ style="font-weight: bold;">tar.bz2</span> compression format.</dd>
+  <dd><br>
     <table border="0" cellpadding="2" cellspacing="0">
       <tbody>
         <tr>
@@ -523,7 +534,7 @@ You can download it using the following commands: <br>
       <br>
 &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">svn co
 https://shorewall.svn.sourceforge.net/svnroot/shorewall/trunk/Shorewall</span><br>
-      </blockquote>
+    </blockquote>
   </li>
   <li>
     <blockquote> <span style="font-weight: bold;">manpages<br>
