@@ -16,24 +16,23 @@
       <td style="vertical-align: top;"><a href="#Shell-EOL">Attention
 Shorwall-shell Users</a><br>
       </td>
-      <td style="vertical-align: top;"><a href="#Perl">Attention
-Shorewall-perl 4.2 Users</a><br>
-      </td>
-      <td style="vertical-align: top;"><a href="#Notice">Attention
-Users of Shorewall's Multi-ISP Feature</a><br>
+      <td style="vertical-align: top;"><a href="Notices.html#Notice1">Attention
+Users of BRIDGING=Yes</a></td>
+      <td style="vertical-align: top;"><br>
       </td>
     </tr>
     <tr>
       <td style="vertical-align: top; font-weight: bold;"><a
- href="Notices.html#Notice1">Attention Users of BRIDGING=Yes</a></td>
-      <td style="vertical-align: top; font-weight: bold;"><a
  href="Notices.html#Kernel2.4">Attention Kernel 2.4 Users</a></td>
+      <td style="vertical-align: top; font-weight: bold;"><a
+ href="Notices.html#Kernel2.4"><br>
+      </a></td>
       <td style="vertical-align: top;"><br>
       </td>
     </tr>
   </tbody>
 </table>
-<hr><span style="font-weight: bold;">2009-09-14<br>
+<hr><span style="font-weight: bold;">2010-09-04<br>
 </span>
 <h2><a name="Shell-EOL"></a>End-of-life for Shorewall-shell in
 Shorewall 4.4<br>
@@ -62,16 +61,6 @@ For those of you who may have already upgraded and are having issues, <a
  href="LennyToSqueeze.html">this article should help</a>.<br>
 <h2><span style="font-weight: bold;"><a name="Perl"></a>Attention
 Shorewall-perl 4.2 Users</span></h2>
-<h3>Shorewall-perl 4.2.8</h3>
-Shorewall-perl 4.2.8 was dead on arrival. The compiler did not rename
-the generated script file with the result that it was removed when the
-compiler terminated. This lead to:<br>
-<ol>
-  <li>It was not possible to start Shorewall or Shorewall6 for the
-first time after installing 4.2.8</li>
-  <li>Changes to the configuration were apparently ignored.</li>
-</ol>
-This problem was corrected in Shorewall-perl-4.2.8.1.<br>
 <h3>Shorewall-perl 4.2.6 and Earlier<br>
 </h3>
 On February 28, 2008, Klemens Rutz reported a problem that affects all
@@ -109,42 +98,7 @@ command:<br>
 </div>
 <div style="margin-left: 40px;">The patch may apply with fuzz and/or an
 offset, depending on your particular version.</div>
-<h2><a name="Notice">Attention Users of Shorewall's Multi-ISP
-Feature</a></h2>
-<p>A bug in Shorewall versions 3.2.0-3.2.10, 3.4.0-3.4.6 and
-Shorewall-shell
-4.0.0-4.0.2 prevents proper handling of PREROUTING marks when
-HIGH_ROUTE_MARKS=No and the <strong>track</strong> option is
-specified.
-Patches are available to correct this problem:</p>
-<p>Shorewall version 3.2.0-3.2.10, 3.4.0-3.4.3: <a
- href="http://www1.shorewall.net/pub/shorewall/3.2/shorewall-3.2.10/errata/patches/Shorewall/patch-3.2.10-2.diff">http://www1.shorewall.net/pub/shorewall/3.2/shorewall-3.2.10/errata/patches/Shorewall/patch-3.2.10-2.diff</a></p>
-<p>Shorewall version 3.4.4-3.4.6: <a
- href="http://www1.shorewall.net/pub/shorewall/3.4/shorewall-3.4.6/errata/patches/Shorewall/patch-3.4.6-1.diff">http://www1.shorewall.net/pub/shorewall/3.4/shorewall-3.4.66/errata/patches/Shorewall/patch-3.4.6-1.diff</a></p>
-<p>Shorewall-shell version 4.0.0-4.0.2: <a
- href="http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.2/errata/patches/Shorewall-shell/patch-shell-4.0.2-2.diff">http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.2/errata/patches/Shorewall-shell/patch-shell-4.0.2-2.diff</a></p>
-<p>Note that a patch may succeed with an offset when applied to a
-release
-other than the one for which it was specifically prepared. For example,
-when
-the patch for 3.2.0-3.2.10, 3.4.0-3.4.3 (which was prepared for release
-3.2.10) is applied to release 3.4.3, the following is the result:</p>
-<pre>root@wookie:~# <strong>cd /usr/share/shorewall</strong>
-root@wookie/usr/share/shorewall#: <strong>patch &lt; ~/shorewall/tags/3.2.10/Shorewall.updated/patch-3.2.10-2.diff</strong> <br>patching file compiler<br>Hunk #1 succeeded at 958 (offset -1669 lines).<br>root@wookie:/usr/share/shorewall#</pre>
-<h3>Update -- 7 November 2007</h3>
-<p>A second bug in Shorewall versions 3.2.0-3.2.11, 3.4.0-3.4.7 and
-4.0.0-4.0.5 can cause improper handing of PREROUTING and OUTPUT marks
-when
-HIGH_ROUTE_MARKS=Yes. Patches are also available to correct this
-problem:</p>
-<p>Shorewall version 3.2.3-3.2.11: <a
- href="http://www1.shorewall.net/pub/shorewall/3.2/shorewall-3.2.11/errata/patches/Shorewall/patch-3.2.11-1.diff">http://www1.shorewall.net/pub/shorewall/3.2/shorewall-3.2.11/errata/patches/Shorewall/patch-3.2.11-1.diff</a></p>
-<p>Shorewall version 3.4.0-3.4.7: <a
- href="http://www1.shorewall.net/pub/shorewall/3.4/shorewall-3.4.7/errata/patches/Shorewall/patch-3.4.7-1.diff">http://www1.shorewall.net/pub/shorewall/3.4/shorewall-3.4.7/errata/patches/Shorewall/patch-3.4.7-1.diff</a></p>
-<p>Shorewall version 4.0.0-4.0.5: <a
- href="http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.5/errata/patches/Shorewall-shell/patch-shell-4.0.5-1.diff">http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.5/errata/patches/Shorewall-shell/patch-shell-4.0.5-1.diff</a>
-and <a
- href="http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.5/errata/patches/Shorewall-perl/patch-perl-4.0.5-4.diff">http://www1.shorewall.net/pub/shorewall/4.0/shorewall-4.0.5/errata/patches/Shorewall-perl/patch-perl-4.0.5-4.diff</a>.</p>
+<br>
 <hr>
 <h2><a name="Notice1">Attention Users of BRIDGING=Yes</a></h2>
 <p>In Linux Kernel version 2.6.20, the Netfilter team changed Physdev
@@ -157,7 +111,8 @@ available to users are to either:</p>
  href="http://www.shorewall.net/3.0/NewBridge.html">http://www.shorewall.net/3.0/NewBridge.html</a>;
 or<br>
   </li>
-  <li>Upgrade to Shorewall 4.0, migrate to using Shorewall-perl, and
+  <li>Upgrade to Shorewall 4.0 or later, migrate to using
+Shorewall-perl, and
 follow the instructions at <a
  href="http://www1.shorewall.net/bridge-Shorewall-perl.html">http://www1.shorewall.net/bridge-Shorewall-perl.html.</a>
   </li>
@@ -173,7 +128,7 @@ and we make no representation about the functionality of Shorewall on
 that Kernel. Any failure of Shorewall on Kernel 2.4 will not be
 investigated by the Shorewall team.<br>
 <hr>
-Copyright © 2001-2009 Thomas M. Eastep<br>
+Copyright © 2001-2010 Thomas M. Eastep<br>
 <br>
 Permission is granted to copy, distribute and/or modify this
 document
