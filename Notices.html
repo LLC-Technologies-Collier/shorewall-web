@@ -14,10 +14,14 @@
   <tbody>
     <tr style="font-weight: bold;">
       <td style="vertical-align: top;"><a href="#Blacklisting">Blacklisting
-Broken in Shorewall 4.4.13</a><br>
+Broken
+in
+Shorewall 4.4.13</a><br>
       </td>
       <td style="vertical-align: top;"><a href="Notices.html#Kernel2.4">Attention
-Kernel 2.4 Users</a></td>
+Kernel
+2.4
+Users</a></td>
       <td style="vertical-align: top;"><br>
       </td>
     </tr>
@@ -33,7 +37,7 @@ Users of BRIDGING=Yes</a><a href="Notices.html#Kernel2.4"> </a></td>
     </tr>
   </tbody>
 </table>
-<hr><span style="font-weight: bold;">2010-09-25<br>
+<hr><span style="font-weight: bold;">2010-10-27<br>
 </span>
 <h2><a name="Blacklisting"></a>Blacklisting Broken in Shorewall 4.4.13</h2>
 Prior to Shorewall 4.4.13, blacklisting was associated with an
@@ -43,13 +47,17 @@ Shorewall 4.4.13, Shorewall associates blacklisting with zones by
 accepting the 'blacklist' option in the OPTIONS, IN_OPTIONS and
 OUT_OPTIONS column of /etc/shorewall/zones. To maintain compatibility
 with earlier releases, setting 'blacklist' in /etc/shorewall/interfaces
-or /etc/shorewall/zones is treated as if the option had been entered
+or /etc/shorewall/hosts is treated as if the option had been entered
 under IN_OPTIONS in the associated zone entry in /etc/shorewall/zones.<br>
 <br>
 Unfortunately, a defect in this implementation causes blacklisting to
 be disabled in some simple existing configurations. If you use
 blacklisting and have installed Shorewall 4.4.13, you are urged to
 upgrade to 4.4.13.1 as soon as possible.<br>
+<br>
+If you cannot upgrade immediately, you can work around the problem by
+including 'blacklist' in the IN_OPTIONS of any zones on which you want
+incoming blacklisting to occur.<br>
 <h2><a name="Shell-EOL"></a>End-of-life for Shorewall-shell in
 Shorewall 4.4<br>
 </h2>
