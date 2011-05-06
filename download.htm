@@ -37,7 +37,7 @@
     </tr>
   </tbody>
 </table>
-<hr><span style="font-weight: bold;">2011-02-09</span>
+<hr><span style="font-weight: bold;">2011-05-06</span>
 <h2><a name="Which"></a>Package Information</h2>
 <p><b>Before trying to install, we strongly urge you to read and print
 a
@@ -48,7 +48,7 @@ Guide</a> for the configuration that most closely matches your own.</b>
 <p>The documentation in both XML and HTML formats is available for
 download
 from the Download Sites listed in the<a href="#Sites"> table below</a>.</p>
-<p><font color="#ff0000"><b>NOTICE: There are four current Shorewall
+<p><font color="#ff0000"><b>NOTICE: There are three current Shorewall
 Release
 Series:</b></font></p>
 <ul>
@@ -57,9 +57,6 @@ Choose this release if you value stability and good documentation. </li>
   <li>The prior STABLE release series is 4.2. We release updates to
 this series to correct problems but usually don't make enhancements to
 it.&nbsp;</li>
-  <li>The release included with Debian Lenny is 4.0. We release updates
-to this series to correct security problems but usually don't make
-other changes to it.</li>
   <li>The Development release is generally a 4.4.x Beta; see the <a
  href="/">Home Page</a>. Chose this release if you want
 to help shake out the next Shorewall stable release. The Developement
@@ -128,28 +125,6 @@ later.<br>
 light-weight Shorewall6 version that will
 run compiled firewall scripts generated on a system with Shorewall6
 installed.</li>
-</ul>
-<p>In Shorewall version <span style="font-weight: bold;">4.0.*</span>,
-there are four related
-packages:</p>
-<ul>
-  <li><span style="font-weight: bold;">Shorewall-shell</span> -- the
-legacy Shorewall configuration compiler
-written in Bourne Shell. Not recommended for new installations.<br>
-  </li>
-  <li><span style="font-weight: bold;">Shorewall-perl</span> -- an
-implementation of the Shorewall
-configuration compiler written in the Perl programming language. This
-compiler is much faster than Shorewall-shell and produces a firewall
-script that runs faster. It is the preferred compiler for new Shorewall
-installations.</li>
-  <li><span style="font-weight: bold;">Shorewall-common</span> -- A
-base package required by both
-Shorewall-shell and Shorewall-perl.</li>
-  <li><span style="font-weight: bold;">Shorewall-lite</span> -- a
-light-weight Shorewall version that will run
-compiled firewall scripts generated on a system with one of the
-compiler packages installed.</li>
 </ul>
 To summarize:
 <ul>
@@ -232,10 +207,7 @@ the
     <a href="http://packages.debian.org/testing/net/">Debian
 Testing Branch</a> and the <a
  href="http://packages.debian.org/unstable/net/">Debian
-Unstable Branch</a>. For new installations of Shorewall 4.0 and 4.2, it
-is highly recommended
-that you install the shorewall-common and shorewall-perl packages
-rather than the shorewall package.<br>
+Unstable Branch</a>. <br>
     <br>
 Additionally, packages for the current Debian
 stable release are available from the package maintainer's <a
