@@ -1,89 +1,96 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
-<head>
-  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
-  <title>Development</title>
-  <meta name="CREATED" content="20060304;10324500">
-  <meta name="CHANGEDBY" content="Tom Eastep">
-  <meta name="CHANGED" content="20060310;20345500">
-  <meta http-equiv="Content-Language" content="en-us">
-</head>
-<body dir="ltr" lang="en-US">
-<h1 align="left">Shorewall Development<br>
-</h1>
-<hr style="width: 100%; height: 2px;">
-<table style="text-align: left; width: 100%;" border="0" cellpadding="2"
- cellspacing="0">
-  <tbody>
-    <tr>
-      <td style="vertical-align: top; font-weight: bold; width: 33%;"><a
- href="#Roadmap"><span style="text-decoration: underline;">Roadmap</span>
-      </a></td>
-      <td style="vertical-align: top; width: 33%; font-weight: bold;"><a
- href="#Git">Git<br>
-      </a></td>
-      <td style="vertical-align: top; width: 33%; font-weight: bold;"><a
- href="#SVN">SVN</a><br>
-      </td>
-    </tr>
-  </tbody>
-</table>
-<hr><span style="font-weight: bold;">2011-06-02</span>
-<h2><a name="Roadmap"></a>Roadmap</h2>
-<ul>
-  <li>Shorewall 4.4.21 - Summer 2011</li>
-  <ul>
-    <li>Shorewall6 support for ipsets<br>
-    </li>
-    <li>Smart upgrade of configfiles where the manpage info is updated
-during install</li>
-  </ul>
-</ul>
-<h2><a name="Git"></a>Git</h2>
-Beginning with Shorewall 4.3, the Shorewall project has migrated from
-SVN to Git. You may browse the <a
- href="http://shorewall.git.sourceforge.net/git/gitweb.cgi?p=shorewall;a=tree">Shorewall
-Git
-repository
-at
-Sourceforge</a>.<br>
-<br>
-You should download and use the latest Git version only <b>at your own
-risk</b> -- <strong>please do not attempt to install Shorewall from
-the Git components; you will end up with an incomplete and non-working
-installation. </strong>
-<p>If you want to build your own packages from the Git images, use
-the script found in tools/build/build44 (see <a
- href="http://www.shorewall.net/Build.html">http://www.shorewall.net/Build.html</a>).<br>
-</p>
-If you are looking for bug fixes for the current release, see <a
- href="download.htm#Updates">above.</a>
-To create your own copy of the Shorewall source code repository, use
-this command:<br>
-<br>
-<div style="margin-left: 40px;"><span style="font-weight: bold;">git&nbsp;clone&nbsp;git://shorewall.git.sourceforge.net/gitroot/shorewall/shorewall</span><br>
-</div>
-<br>
-To create a copy of the developer tools repository, use this command:<br>
-<br>
-<div style="margin-left: 40px;"><span style="font-weight: bold;">git&nbsp;clone&nbsp;git://shorewall.git.sourceforge.net/gitroot/shorewall/tools<br>
-</span></div>
-<h2><a name="SVN"></a>SVN</h2>
-The <a href="https://sourceforge.net/svn/?group_id=22587">SVN
-repository at Sourceforge</a> is no longer maintained.<br>
-<p>
-</p>
-<hr style="width: 100%; height: 2px;">Copyright ©&nbsp; 2011
-Thomas M. Eastep
-<p>Permission is granted to copy, distribute and/or modify this
-document
-under the terms of the GNU Free Documentation License, Version 1.2 or
-any
-later version published by the Free Software Foundation; with no
-Invariant
-Sections, with no Front-Cover, and with no Back-Cover Texts. A copy of
-the
-license is included in the section entitled “<a href="GnuCopyright.htm"
- target="_self">GNU Free Documentation License</a>”.</p>
-</body>
+  <head>
+    <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+    <title>Development</title>
+    <meta name="CREATED" content="20060304;10324500">
+    <meta name="CHANGEDBY" content="Tom Eastep">
+    <meta name="CHANGED" content="20060310;20345500">
+    <meta http-equiv="Content-Language" content="en-us">
+  </head>
+  <body dir="ltr" lang="en-US">
+    <h1 align="left">Shorewall Development<br>
+    </h1>
+    <hr style="width: 100%; height: 2px;">
+    <table style="text-align: left; width: 100%;" border="0"
+      cellpadding="2" cellspacing="0">
+      <tbody>
+        <tr>
+          <td style="vertical-align: top; font-weight: bold; width:
+            33%;"><a href="#Roadmap"><span style="text-decoration:
+                underline;">Roadmap</span> </a></td>
+          <td style="vertical-align: top; width: 33%; font-weight:
+            bold;"><a href="#Git">Git<br>
+            </a></td>
+          <td style="vertical-align: top; width: 33%; font-weight:
+            bold;"><a href="#SVN">SVN</a><br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr><span style="font-weight: bold;">2011-06-02</span>
+    <h2><a name="Roadmap"></a>Roadmap</h2>
+    <ul>
+      <li>Shorewall 4.4.24 - Fall 2011</li>
+      <ul>
+        <li>Use /sys, if available, for detecting the current
+          configuration<br>
+        </li>
+      </ul>
+    </ul>
+    <h2><a name="Git"></a>Git</h2>
+    Beginning with Shorewall 4.3, the Shorewall project has migrated
+    from
+    SVN to Git. You may browse the <a
+href="http://shorewall.git.sourceforge.net/git/gitweb.cgi?p=shorewall;a=tree">Shorewall
+      Git
+      repository
+      at
+      Sourceforge</a>.<br>
+    <br>
+    You should download and use the latest Git version only <b>at your
+      own
+      risk</b> -- <strong>please do not attempt to install Shorewall
+      from
+      the Git components; you will end up with an incomplete and
+      non-working
+      installation. </strong>
+    <p>If you want to build your own packages from the Git images, use
+      the script found in tools/build/build44 (see <a
+        href="http://www.shorewall.net/Build.html">http://www.shorewall.net/Build.html</a>).<br>
+    </p>
+    If you are looking for bug fixes for the current release, see <a
+      href="download.htm#Updates">above.</a>
+    To create your own copy of the Shorewall source code repository, use
+    this command:<br>
+    <br>
+    <div style="margin-left: 40px;"><span style="font-weight: bold;">git&nbsp;clone&nbsp;git://shorewall.git.sourceforge.net/gitroot/shorewall/shorewall</span><br>
+    </div>
+    <br>
+    To create a copy of the developer tools repository, use this
+    command:<br>
+    <br>
+    <div style="margin-left: 40px;"><span style="font-weight: bold;">git&nbsp;clone&nbsp;git://shorewall.git.sourceforge.net/gitroot/shorewall/tools<br>
+      </span></div>
+    <h2><a name="SVN"></a>SVN</h2>
+    The <a href="https://sourceforge.net/svn/?group_id=22587">SVN
+      repository at Sourceforge</a> is no longer maintained.<br>
+    <p>
+    </p>
+    <hr style="width: 100%; height: 2px;">Copyright ©&nbsp; 2011
+    Thomas M. Eastep
+    <p>Permission is granted to copy, distribute and/or modify this
+      document
+      under the terms of the GNU Free Documentation License, Version 1.2
+      or
+      any
+      later version published by the Free Software Foundation; with no
+      Invariant
+      Sections, with no Front-Cover, and with no Back-Cover Texts. A
+      copy of
+      the
+      license is included in the section entitled “<a
+        href="GnuCopyright.htm" target="_self">GNU Free Documentation
+        License</a>”.</p>
+  </body>
 </html>
