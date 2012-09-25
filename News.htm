@@ -20,10 +20,487 @@
       section entitled <span style="text-decoration: underline;">"</span><span
         class="quote"><a href="GnuCopyright.htm" target="_self">GNU Free
           Documentation License</a></span>". </p>
-    <p>July 9, 2012<br>
+    <p>September 25, 2012<br>
     </p>
     <hr style="width: 100%; height: 2px;">
     <h5><strong></strong></h5>
+    <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2012-09-25
+
+
+
+
+
+
+Shorewall
+
+
+
+
+
+
+
+                                                          4.5.8</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
+    <pre><meta charset="utf-8">----------------------------------------------------------------------------
+  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+1)  This release includes the defect repair from Shorewall 4.5.7.1.
+
+2)  The restriction that TTL and HL tcrules could only be placed in the
+    FORWARD chain prevented these rules from being used to hide a router
+    from traceroute[6]. It is now allowed to place these rules in the
+    PREROUTING chain by following the specification with ':P' (e.g.,
+    'TTL(+1):P').
+
+3)  Previously, the macro.SNMP macro opened both UDP ports 161 and 162 
+    from SOURCE to DEST. This is against the usual practice of opening
+    these ports in the opposite direction. Beginning with this release,
+    port 162 is opened in to SOURCE to DEST as before, while port 161
+    is opened from DEST to SOURCE.
+
+4)  Previously, when compiling for export, both
+    /etc/shorewall/shorewall[6].conf and the shorewall[6].conf in the
+    configuration directory were processed. Now, only the copy in the
+    configuration directory is processed.
+
+5)  The 'iptables_raw' module has been added to the modules.essential
+    file.
+
+6)  Several corrections have been made to the Fedora/Redhat SysV init
+    script for Shorewall-init.
+
+7)  The &lt;directory&gt; parameter to the 'try' command is now documented in
+    the shorewall(8) and shorewall6(8) manpages.
+
+8)  Some redundant interface-option rules have been removed in
+    configurations with multiple zones configured on a single
+    interface.
+
+9)  Previously, when compiling for export, the compilation would fail
+    if the setting of SHAREDIR in the firewall's shorewallrc was
+    different from the setting on the admin system. Such compilations
+    now succeed.
+
+10) Earlier versions of the compiler accepted ":" as the sole contents
+    of a USER/GROUP column with the result that iptables-restore
+    failed. This incorrect usage now generates a compile-time error.
+
+11) The 4.5.7 Shorewall compiler unconditionally probes for all 
+    helpers, causing their corresponding modules to be loaded. Now,
+    this probing will only occur when LOAD_HELERS_ONLY=No.
+
+12) The 'conntrack' files released in Shorewall 4.5.7 contained an
+    incorrect control port number for  PPTP (1729 vs. 1723). The port
+    number has been corrected.
+
+13) A typo in the PPtP macro has been corrected.
+
+14) The compiler previously accepted TTL(-0) and HL(-0) in the ACTION
+    column of tcrules, leading to a failure of the generated script. +0
+    was also accepted with the same result. Now, this incorrect usage
+    is flagged as an error.
+
+----------------------------------------------------------------------------
+           I I.  K N O W N   P R O B L E M S   R E M A I N I N G
+----------------------------------------------------------------------------
+
+1)  On systems running Upstart, shorewall-init cannot reliably secure
+    the firewall before interfaces are brought up.
+
+----------------------------------------------------------------------------
+      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+1)  This release attempts to alleviate the confusion that results
+    from different usage of the VARDIR variable name.
+
+    Beginning with Shorewall 4.5.2, 'VARDIR' became a variable in the
+    shorewallrc file with the default value '/var/lib'. This was at
+    odds with the usage of VARDIR in /etc/$product/vardir, where the
+    variable VARDIR holds the state directory for a particular product
+    (e.g., /var/lib/shorewall). This latter usage is reflected in the
+    Shorewall code which has always used VARDIR to hold the individual
+    product's state directory.
+
+    To eliminate this issue going forward, a VARLIB variable has been
+    added to shorewallrc to assume the role previously filled by
+    VARDIR, while VARDIR now defaults to '${VARDIR}/${PRODUCT}'.
+
+    When a pre-4.5.8 shorewallrc file is present, VARLIB is set to
+    ${VARDIR} and VARDIR is set to ${VARLIB}/${PRODUCT}. If VARLIB is
+    set in the shorewallrc file and VARDIR is not, then VARDIR also
+    defaults to ${VARDIR}/${PRODUCT}. When using the tarball installer,
+    the existing shorewallrc file (~/.shorewallrc or
+    ${SHAREDIR}/shorewallrc) will be updated and the original will be
+    saved as shorewallrc.bak.
+
+    Note that since there is only a single shorewallrc file on a
+    system, the only means for overriding the ${VARLIB}/${PRODUCT}
+    default setting for VARDIR is still the /etc/$product/vardir file.
+
+2)  A new 'stoppedrules' file has been added and the 'routestopped'
+    file is now deprecated. The new file is processed when
+    'routestopped' does not exist or is empty. 
+
+    See stoppedrules(5) for details about the new file.
+
+3)  When the -e option (compile for export) is specified in the 'check'
+    and 'compile' commands, the current working directory is now
+    automatically included in the CONFIG_PATH.
+
+4)  When the -e option is specified in a 'compile' command that
+    specifies no script name, the default is now 'firewall' in the
+    current working directory. In other words:
+
+       shorewall compile -e
+
+    creates 'firewall' and 'firewall.conf' in the current working
+    directory. This is consistent with the behavior of the 'load' and
+    'reload' commands.
+
+5)  Multiple UID/GIDs separated by commas may now be given in the
+    USER/GROUP column of the rules files.
+
+6)  A warning message is now issued if the 'blacklist' option is	
+    specified for a zone (the 'blacklist' option has been deprecated
+    for several releases).
+
+7)  A PRIORITY column has been added to the tcfilter files. See
+    shorewall-tcfilters(5) and shorewall6-tcfilters(5) for details.
+
+    As part of this change, the method of assigning priorities to
+    filters where the PRIORITY is not specified has changed.
+    Previously, all ipv4 filters were assigned priority 10 while
+    all ipv6 filters were assigned priority 11. Now, for each device,
+    the compiler maintains a "high-water priority" that has an initial
+    value of 0. When a filter has no priority specified, the high-water
+    priority is incremented by 1 and assigned to the filter. When a
+    priority greater than the high-water priority is entered in the
+    PRIORITY column, the high-water priority is set to the specified
+    priority.
+    
+    An attempt to assign a priority value greater than 65535
+    (explicitly or implicitly) raises an error.
+
+8)  It is now possible to explicitly assign priorities to
+    classification filters created by shorewall for the following:
+
+    - Filter that classifies packets based on their firewall mark
+      value.
+    - Filter that classifies ACK packets via the 'tcp-ack' class
+      option.
+    - Filter that classifies packets based on TOS value.
+
+    Example:
+
+       #DEVICE   MARK    RATE:	   CEIL	  PRIORITY OPTIONS
+       #	 	 DMAX:UMAX
+       eth0      1:50    5*full/10 full	  1        tcp-ack:15,\
+                 	 	   	  	   tos-minimize-delay:20
+
+    In this example, the classifier filters would be evaluated in this
+    order:
+
+    - tcp-ack (priority 15)
+    - tos-minimize-delay (priority 20)
+    - Mark value 1 (priority 50)
+
+    In other words, the filters are evaluated in ascending priority
+    order. If one filter doesn't match, the packet is passed to the
+    next filter.
+    	
+    See shorewall-tcclasses(5) and shorewall6-tcclasses(5) for
+    additional information.
+
+9)  The PRIORITY column in the tcclasses file is now optional for HFSC
+    classes. If that priority is omitted, then an explicit priority
+    must be specified for the MARK value and for the 'tcp-ack' and
+    'tos*' options if those are used.<br class="Apple-interchange-newline"><pre style="color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; word-wrap: break-word; white-space: pre-wrap; "></pre></pre>
+    <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2012-08-20
+
+
+
+
+
+
+Shorewall
+
+
+
+
+
+
+
+                                                          4.5.7</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
+    <pre><meta charset="utf-8">----------------------------------------------------------------------------
+  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+1)  This release includes the defect repair from Shorewall 4.5.6.2.
+
+2)  The command 'shorewall enable pppX' could fail with the ip diagnostic
+
+       Error: either "to" is duplicate, or "weight" is a garbage.
+
+    Shorewall now generates the correct ip command.
+
+3)  Optimize level 4 could previously combine two rules that each
+    specified the 'policy' match, leading to this iptables-restore
+    failure:
+
+       policy match: multiple elements but no --strict
+
+    The optimizer now avoids combining such rules.
+
+    While this is a long-standing defect in the optimizer, it was
+    exposed by changes in Shorewall 4.5.6.
+
+4)  There were several cases where hard-wired directory names appeared
+    in the tarball installers. These have been replaced with the
+    appropriate shorewallrc variables.
+
+5)  A defect in RHEL 6.3 and derivatives causes 'shorewall show
+    capabilities' to leave an empty ipset in the configuration. The
+    same defect can cause the Shorewall compiler to similarly leave an
+    empty ipset behind.
+
+    This Shorewall release has a workaround for this problem.
+
+----------------------------------------------------------------------------
+           I I.  K N O W N   P R O B L E M S   R E M A I N I N G
+----------------------------------------------------------------------------
+
+1)  On systems running Upstart, shorewall-init cannot reliably secure
+    the firewall before interfaces are brought up.
+
+----------------------------------------------------------------------------
+      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+1)  A new 'rpfilter' interface option has been added. Setting this 
+    option requires kernel 3.4.0 or later and iptables 1.4.14. This
+    option is similar to routefilter but without the disadvantages:
+
+    - Works with both IPv4 and IPv6
+    - Uses packet marks when doing reverse path lookup so works with
+      all Multi-ISP configurations.
+    - Uses standard Netfilter/Shorewall log messages controlled by the
+    - RPFILTER_LOG_LEVEL setting in shorewall.conf (5).
+    - Disposition and auditing may be controlled using the
+    - RPFILTER_DISPOSITION option in shorewall.conf (5).
+
+    This feature adds a new 'RPFilter Match' capability; if you use a
+    capabilities file, you should regenerate it using this release.
+
+2)  Beginning with the 3.3 kernels, Netfilter supports a form of
+    accounting (nfacct) that is triggered by iptables rules but that
+    survives purging and/or reloading the Netfilter ruleset. Shorewall
+    support for this form of accounting was added in Shorewall 4.5.7.
+
+
+    As of this writing, Fedora 17 has partial support for this feature
+    but not all. It is necessary to download and build the following:
+
+    - libnetfilter_acct
+
+    - nfacct
+
+    The following Fedora packages are also required:
+
+    - libnetlink and libnetlink-dev
+
+    - libmnl and libmnl-dev
+
+    The tarballs are available from the Netfilter download sites.
+
+    The nfacct utility can create, delete and display nfacct
+    objects. These named objects consist of a packet and byte
+    counter. Packets matching those netfilter rules that use the nfacct
+    match cause the packet and byte count in the object named in the
+    match to be incremented.
+
+    To use nfaccnt with Shorewall, use the NFACCT target. See
+    shorewall-accounting(5) for details.
+
+    The 'shorewall show nfacct' command is a thin wrapper around the
+    'nfacct list' command and displays all objects.
+
+3)  With the addition of the CT action to the /etc/shorewall[6]/notrack
+    file, the name of the file does not accurately reflect the file's
+    purpose. In this release, the name of the file has been changed to
+    'conntrack'.
+
+    The tarball installers will install 'conntrack' along side of an
+    existing 'notrack' file. If the 'notrack' file is non-empty, a
+    warning message is issued during compilation:
+
+	WARNING: Non-empty notrack file (...);
+	         please move its contents to the conntrack file
+
+    This warning can be eliminated by removing the notrack file (if it
+    has no entries), or by moving its entries to the conntrack file and
+    removing the notrack file. Note that the conntrack file is always
+    populated with rules (see enhancement 5).
+
+    If the 'notrack' file exists and is empty, the first compilation
+    will remove it with the warning:
+
+        WARNING: Empty notrack file (...) removed
+
+4)  'all' is now accepted as a zone name in the SOURCE column of
+    shorewall-conntrack(5). As in the rules file, it means all zones.
+
+5)  Because of the potential for attackers to subvert Netfilter helpers
+    like the one for FTP, the Netfilter team are in the process of
+    eliminating the automatic association of helpers to connections. In
+    the 3.5 kernel, it is possible to disable this automatic
+    association, and the team have announced that automatic association
+    will eventually be eliminated. While it is certainly more secure to
+    add explicit rules that create these associations, for Shorewall to
+    require users to add those rules would present a gross
+    inconvenience during a Shorewall upgrade.
+
+    To make Shorewall and kernel upgrades as smooth as possible,
+    several new features have been added in this release:
+
+    - Shorewall will automatically disable the kernel's automatic
+      association of helpers to connections on kernel 3.5 and later.
+
+    - An automatic association of helpers with connections that
+      performs the same function as in the pre-3.5 kernels has been
+      added. This automatic association is controlled by the new
+      AUTOHELPERS shorewall.conf option which is set to 'Yes' by
+      default.
+
+    - A HELPERS column has been added to the /etc/shorewall/rules
+
+      In the NEW section:
+
+        When the ACTION is ACCEPT, DNAT or REDIRECT, the specified
+      	helper is automatically associated with the connection. HELPERS
+      	may be specified in action files, macros and in the rules file
+      	itself.
+
+      In the RELATED section:
+
+        The rule will only match related connections that have the
+        named helper attached.
+
+    - The standard Macros for applications requiring a helper (FTP,
+      IRC, etc) have been modified to automatically specify the correct
+      helper in the HELPER column.
+
+    - HELPER is now a valid action in /etc/shorewall/rules. This action
+      requires that a helper be present in the HELPER column and causes
+      the specified helper to be associated with connections matching
+      the rule. No destination zone should be specified in HELPER
+      rules. HELPER rules allow specification of a helper for
+      connections that are ACCEPTed by the applicable policy.
+
+      Example:
+
+	loc-&gt;net policy is ACCEPT.
+
+	In /etc/shorewall/rules:
+
+	   FTP(HELPER)	   loc	-
+
+        or equivalently
+
+	   HELPER    loc     -      tcp      21 ; helper=ftp
+
+    - The set of enabled helpers (either by AUTOHELPERS=Yes or by the
+      HELPERS column) can be taylored using the new HELPERS option in
+      shorewall.conf.
+
+    By making AUTOHELPERS=Yes the default, users can upgrade their
+    systems to a 3.5+ kernel without disrupting the operation of their
+    firewalls. Beyond such upgrades, we suggest setting AUTOHELPERS=No
+    and follow one of two strategies:
+
+    - Use the HELPERS column in the rules file to enable helpers as
+      needed (preferred); or
+
+    - Taylor the conntrack file to enable helpers on only those
+      connections that are required.
+
+    With either of these approaches, the list if available helpers can
+    be trimmed using the HELPERS option and rules can be added to the
+    RELATED section of the rules file to further restrict the effect of
+    helpers.
+
+    The implementation of these new function places conditional rules
+    in the /etc/shorewall[6]/conntrack file. These rules are included
+    conditionally based in the setting of AUTOHELPERS.
+
+    Example:
+
+       ?if $AUTOHELPERS &amp;&amp; __CT_TARGET
+
+       ?if __FTP_HELPER
+       CT:helper:ftp	all	-	tcp	21
+       ?endif
+       ...
+       ?endif
+
+    __FTP_HELPER evaluates to false if the HELPERS setting is
+    non-empty and 'ftp' is not listed in that setting.
+
+    For example, if you only need FTP access from your 'loc' zone, then
+    add this rule outside of the outer-most ?if....?endif shown above.
+
+       CT:helper:ftp	loc	-	tcp	21
+
+    For an overview of Netfilter Helpers and Shorewall's support for
+    dealing with them, see
+
+       http://www.shorewall.net/Helpers.html.
+
+    See
+    
+       https://home.regit.org/netfilter-en/secure-use-of-helpers/
+
+    for additional information.
+
+6)  To make the spelling of the AUTO* shorewall[6].conf options
+    consistent, the AUTO_COMMENT option has been renamed
+    AUTOCOMMENT. AUTO_COMMENT is still accepted as an
+    alias. 'shorewall[6] update' will rename the option in the updated
+    .conf file.
+
+7)  The CT:helper action in the /etc/shorewall[6]/conntrack file
+    (formerly the notrack file) lacked flexibility. To allow different
+    options to be specified for each helper, the syntax of the
+    CT:helper action has been redesigned.
+
+    	CT:helper:&lt;helper&gt;[(&lt;option&gt;=&lt;value&gt;[,...])]
+
+    where &lt;option&gt; is one of:
+
+    - ctevents
+    - expevents
+
+    Example:
+
+       CT:helper:ftp(expevents=new)
+
+    See shorewall-conntrack (5) for details.
+
+8)  The deprecated /etc/shorewall[6]/blacklist files are no longer
+    installed. Existing files are still processed by the compiler. Note
+    that blacklist files may be converted to equivalent blrules files
+    using 'shorewall[6] update -b'.
+
+9)  "?IF", "?ELSE", "?ELSEIF" and "?END" are now case-insensitive so,
+    for example, they can be entered as "?if", "?else", "elseif" AND
+    "?end".
+
+10) Optimization level 4 now locates short chains (3 rules or less)
+    that have a single reference and replaces that single reference with
+    the rules themselves.
+
+    Optimization level 8 now eliminates duplicate rules in the raw
+    table.<br class="Apple-interchange-newline"><pre style="color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; word-wrap: break-word; white-space: pre-wrap; "></pre></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2012-07-09
 
 
@@ -32,6 +509,8 @@
 
 
 Shorewall
+
+
 
 
 
@@ -189,6 +668,8 @@ Shorewall
 
 
 
+
+
                                                           4.5.5</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre><meta charset="utf-8"><meta charset="utf-8">----------------------------------------------------------------------------
              P R O B L E M S  C O R R E C T E D  I N  4 . 5 . 5<br>----------------------------------------------------------------------------<br class="Apple-interchange-newline"><pre style="color: rgb(0, 0, 0); font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-align: -webkit-auto; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; word-wrap: break-word; white-space: pre-wrap; "></pre>1)  This release includes all defect repair from Shorewall 4.5.4.1 and
@@ -315,6 +796,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -522,6 +1005,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -766,6 +1251,8 @@ Shorewall
 
 
 
+
+
                                                           4.5.2</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  This release includes the defect repairs from Shorewall 4.5.1.1 and<br>    4.5.1.2 (see below).<br><br>2)  The generated firewall script includes code to automatically create<br>    ipsets that are referenced but that don't exist. That code was<br>    broken in releases 4.4.22 and later. This defect has been<br>    corrected. As part of the fix, the generated script will now<br>    issue a warning message when it creates an ipset.<br><br>----------------------------------------------------------------------------<br>           I I.  K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  The 'mss' option is now supported in the /etc/shorewall[6]/hosts<br>    files. See the manpages for details.<br><br>2)  It is now possible to conditionally include or omit configuration<br>    entries based on the settings of shell variables. See<br>    http://www.shorewall.net/configuration_file_basics.htm#Conditional<br>    for details.<br><br>3)  The MARK/CLASSIFY column in /etc/shorewall[6]/tcrules has been<br>    renamed ACTION to reflect the expanded set of actions that can be<br>    specified in the column.<br><br>4)  Some users are finding these ipset warnings objectionable:<br><br>    - Warning when a referenced ipset does not exist.<br>    - Warning when using [src] in a destination column or [dst] in a<br>      source column.<br><br>    These warnings may now be suppressed by setting IPSET_WARNINGS=No<br>    in shorewall.conf and/or shorewall6.conf.<br><br>5)  The evolution of the Shorewall installation process<br>    continues. Testers are invited to provide comments and suggestions<br>    about the following.<br><br>    Beginning with this release, the installers accept a configuration<br>    file as a parameter. Options set in the configuration file are as<br>    follows:<br><br>    BUILD (optional)   -- Platform on which the installation is being<br>                          performed. Possible values are:<br><br>                          apple - OS X<br>                          archlinux - ArchLinux<br>                          cygwin - Cygwin running under Windows<br>                          debian - Debian and derivatives<br>                          linux - Generic Linux system<br>                          redhat - Fedora, RHEL and derivatives<br>                          suse - SLES and OpenSuSE<br>                        <br>                          If no value is assigned, then the installer<br>                          will detect the platform.<br><br>    HOST (Optional)    -- Allowed values are same as for BUILD. If not<br>                          specified, the BUILD setting is used.<br><br>    CONFDIR (Req'd)    -- Directory where product configuration<br>                          directory is installed. Normally /etc.<br><br>    SHAREDIR (Req'd)   -- Directory where architecture-independent<br>                          product files are installed. Normally<br>                          /usr/share.<br><br>    LIBEXECDIR (Req'd) -- Directory where product executables are<br>                          installed. Normally /usr/share or<br>                          /usr/libexec.<br><br>    PERLLIBDIR (Req'd) -- Directory where Shorewall Perl modules are<br>                          to be installed. Traditionally<br>                          /usr/share/shorewall.<br> <br>    SBINDIR (Req'd)    -- Directory where product CLI programs are<br>                          installed. Normally /sbin<br><br>    MANDIR (Req.d)     -- Directory where manpages are<br>                          installed. Mornally /usr/share/man.<br><br>    INITFILE (Optional)<br>                       -- Optional. If given, specifies the installed<br>                          filename of the initscript. Normally <br>                          set to $PRODUCT which the installers expand<br>                          to the name of the product being installed.<br>                          If not specified, no init script will be<br>                          installed.<br><br>    INITSOURCE (Optional)<br>                       -- Must be specified if INITFILE is specified. <br>                          Gives the name of the file to be installed<br>                          as the INITFILE. <br><br>    INITDIR (Optional) -- Directory where SysV init scripts are<br>                          installed. Must be specified if INITFILE is<br>                          specified.<br><br>    ANNOTATED (Optional) <br>                       -- If non-empty, indicates that the<br>                          configuration files are to be annotated with<br>                          manpage information. Normally empty.<br><br>    SYSTEMD (Optional) -- Name of the directory where .service files<br>                          are to be installed. Should only be specified<br>                          on systems running systemd.<br><br>    SYSCONFDIR (Optional)<br>                       -- Name of the directory where subsystem<br>                          init configuration information is stored. <br>                          On Debian and derivates, this is<br>                          /etc/default.  On other systems, it is<br>                          /etc/sysconfig.<br><br>    SYSCONFFILE (Optional) <br>                       -- Name of the file to be installed in the<br>                          SYSCONFIGDIR. The installed name of the file<br>                          will always be the product name (shorewall,<br>                          shorewall-lite, etc.)<br><br>    SPARSE (Optional)  -- If non-empty, causes only the .conf file to<br>                          be installed in<br>                          ${CONFDIR}/${PRODUCT}/. Otherwise, all of <br>                          the product's skeleton configuration files<br>                          will be installed.<br><br>    TEMPDIR (Optional) -- If non-empty, the generated firewall script<br>                          will export the variable TMPDIR with <br>                          value $TEMPDIR.<br><br>    VARDIR (Required)  -- Directory where product state information<br>                          is stored. Normally /var/lib.<br><br>                          This setting was previously stored in the<br>                          optional vardir file in the product's <br>                          configuration directory.<br><br>    Each of the product tarballs contains a set of configuration files<br>    for the various HOSTS: <br><br>        shorewallrc.apple<br>        shorewallrc.archlinux<br>        shorewallrc.cygwin<br>        shorewallrc.debian<br>        shorewallrc.default (for HOST 'linux')<br>        shorewallrc.redhat<br>        shorewallrc.suse<br><br>    To aid distribution packagers, a configure script has been added.<br>    The arguments to the script are the usual list of &lt;option&gt;=&lt;value&gt;<br>    assignments. The supported options are the same as those above,<br>    although they may be in lower case and may be optionally preceded<br>    by '--'.<br><br>    The configure script uses the setting of --host to select the<br>    appropriate rc file. It reads that file to establish default<br>    settings and then applies the values specified in the argument<br>    list. To allow use with the %configure RPM macro, only the last<br>    occurrence of a particular option setting is applied. The resulting<br>    settings are written to a file named 'shorewallrc' in the current<br>    working directory and are also written to standard out.<br><br>    When Shorewall-core is installed on a system (with no DESTDIR), it<br>    copies the specified configuration file into root's<br>    ~/.shorewallrc. The ~/.shorewallrc file is then used, by default,<br>    when installing the other packages.<br><br>    To further aid use with %configure, several aliases are supported:<br><br>       alias           option<br>       -----           ------<br>       sharedstatedir  vardir<br>       datadir         sharedir<br>       sysconfdir      confdir<br><br>    The configuration file is also copied to<br>    ${SHAREDIR}/shorewall/shorewallrc where the CLI programs and init<br>    scripts can find it. Those programs are modified by the installer<br>    when ${SHAREDIR} is not /usr/share.<br><br>    When using Shorewall-lite or Shorewall6-lite, if the remote<br>    firewall's shorewallrc file differs from that on the firewall, then<br>    a copy of the remote file should be placed in the firewall's<br>    configuration directory on the administrative system.<br><br>    Beginning with this release, using /etc/shorewall-lite/vardir<br>    and /etc/shorewall6-lite/vardir to specify VARDIR is deprecated in<br>    favor of the VARDIR setting in shorewallrc.<br><br>        NOTE: While the name of the variable remains VARDIR, the<br>              meaning is slightly different. When set in shorewallrc,<br>              each product (shorewall-lite, and shorewall6-lite) will<br>              create a directory under the specified path name to<br>              hold state information.<br><br>              Example:<br><br>                  VARDIR=/opt/var/lib/<br><br>                  The state directory for shorewall-lite will be<br>                  /opt/var/lib/shorewall-lite/ and the directory for<br>                  shorewall6-lite will be /opt/var/lib/shorewall6-lite.<br><br>              When VARDIR is set in /etc/shorewall[6]-lite/vardir, the<br>              product will save its state in the specified directory.<br></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2012-03-15
@@ -776,6 +1263,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -796,6 +1285,8 @@ Shorewall
 
 
 
+
+
                                                           4.5.0</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  This release includes all defect repair included in<br>    4.4.27.1-4.4.27.3.<br><br>2)  The start and restart commands in Shorewall Lite and Shorewall6<br>    Lite now correctly handle the 'trace' and 'debug'<br>    keywords. Previously, those keywords were ignored.<br><br>3)  The 'ip route list' command on recent Linux systems (Ubuntu 11.10,<br>    for example) displays the IPv4 routing table in a seemingly random<br>    order. In the 'show routing' and 'dump' commands, Shorewall and<br>    Shorewall-lite now sort the output into the traditional<br>    'Most-specific to most-general' order.<br><br>4) Previously, specifying 'No' in the HAVEROUTE column of<br>    /etc/shorewall6/proxyndp resulted in a run-time error. The code has<br>    been corrected so that no error occurs.<br><br>----------------------------------------------------------------------------<br>K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  The rules generated by the following interface options are now<br>    traversed after those generated by the blrules file.<br><br>        dhcp<br>        maclist<br>        nosmurfs<br>        sfilter<br>        tcpflags<br><br>    As part of this change, the BLACKLIST section in the rules file has<br>    been eliminated. If you have rules in that section, you must move<br>    them to the blrules file prior to installing this Shorewall<br>    version.<br><br>2)  The timeout interval after which the previous state is restored <br>    may now be specified in the safe-start and safe-restart commands.<br><br>3)  The packing of the Shorewall products has been changed. Beginning<br>    with this release, the packages are:<br><br>    - Shorewall Core  -- Core libraries installed in<br>                         /usr/share/shorewall/<br><br>    - Shorewall       -- Requires Shorewall Core. Together with<br>                         Shorewall Core, provides IPv4 firewalling.<br><br>    - Shorewall6      -- Requires Shorewall. Provides IPv6 firewalling.<br><br>    - Shorewall Lite  -- Requires Shorewall Core. As before.<br><br>    - Shorewall6 Lite -- Requires Shorewall Core. As before.<br><br>    - Shorewall Init  -- As before.<br><br>4)  Shorewall and Shorewall6 now share a single install.sh file as do<br>    Shorewall Lite and Shorewall6 Lite.<br><br>5)  Functions common to both /usr/share/shorewall/prog.header and<br>    /usr/share/shorewall/prog.header6 are now in a new library -<br>    lib.core. The files /usr/share/shorewall/prog.footer is now used<br>    for both IPv4 and IPv6.<br><br>6)  Run-time address variables (e.g., &amp;eth0) may now be used in the<br>    SOURCE column of the rtrules files.<br><br>7)  The route_rules file has been renamed to 'rtrules'. The Shorewall<br>    and Shorewall6 installers will perform the rename on an existing<br>    file.<br><br>    If both files exist, route_rules will be processed and rtrules <br>    will be ignored with a warning.<br><br>8)  A 'PROBABILITY' column has been added to the tcrules files. It<br>    causes the rule to match randomly with the probability specified in<br>    the column. See shorewall-tcrules(5) and shorewall6-tcrules(5) for<br>    details.<br><br>9)  An alternative to the balance=&lt;weight&gt; option in the providers file<br>    is now available. This alternative works when there are multiple<br>    links to the same ISP where both links use an ethernet interface (as<br>    opposed to PPP0E) and have the same default gateway.<br><br>    As part of this change, the generated firewall script now<br>    automatically maintains the<br>    /var/lib/shorewall[6][-lite]/interface.status files used by SWPING<br>    and by LSM.<br><br>    See http://www.shorewall.net/MultiISP.html#load for additional<br>    information.<br><br>    Example that sends 1/3 of the connections to the ComcastC provider<br>    and the rest to ComcastB:<br><br>    /etc/shorewall/shorewall.conf<br><br>    MARK_IN_FORWARD_CHAIN=No<br>    ...<br>    USE_DEFAULT_RT=Yes<br><br>    /etc/shorewall/providers:<br><br>    #NAME    NUMBER MARK DUP  INTERFACE GATEWAY       OPTIONS<br>    ComcastB 1      -    -    eth1      70.90.191.126 loose,balance,load=0.66666667<br>    ComcastC 2      -    -    eth0      67.170.120.1  loose,fallback,load=0.33333333<br><br>    Note: The 'loose' option is specified so that the compiler will not<br>          generate and rules based on interface IP addresses. That way<br>          we have complete control over the priority of such rules <br>          through entries in the rtrules file.<br><br>    /etc/shorewall/rtrules<br><br>    #SOURCE             DEST  PROVIDER  PRIORITY<br>    70.90.191.120/29    -     ComcastB  1000<br>    &amp;eth0               -     ComcastC  1000<br><br>    Note: eth0 has a dynamic address, so &amp;eth0 is used in the SOURCE<br>          column.<br><br>    Note: Priority = 1000 means that these rules will come before rules<br><br>    /etc/shorewall/shorewall.conf<br><br>    MARK_IN_FORWARD_CHAIN=No<br>    ...<br>    USE_DEFAULT_RT=Yes<br><br>    /etc/shorewall/providers:<br><br>    #NAME    NUMBER MARK DUP  INTERFACE GATEWAY       OPTIONS<br>    ComcastB 1      -    -    eth1      70.90.191.126 loose,balance,load=0.66666667<br>    ComcastC 2      -    -    eth0      67.170.120.1  loose,fallback,load=0.33333333<br><br>    Note: The 'loose' option is specified so that the compiler will not<br>          generate and rules based on interface IP addresses. That way<br>          we have complete control over the priority of such rules <br>          through entries in the rtrules file.<br><br>    /etc/shorewall/rtrules<br><br>    #SOURCE             DEST  PROVIDER  PRIORITY<br>    70.90.191.120/29    -     ComcastB  1000<br>    &amp;eth0               -     ComcastC  1000<br><br>    Note: eth0 has a dynamic address, so &amp;eth0 is used in the SOURCE<br>          column.<br><br>    Note: Priority = 1000 means that these rules will come before rules<br>          that select a provider based on marks.<br><br>10) The Shorewall files in /etc/default and /etc/sysconfig now support<br>    two new options that affect how '/etc/init.d/shorewall start' <br>    and '/etc/init.d/shorewall restart' behave:<br><br>    STARTOPTIONS   -- options to the start commmand.<br>    RESTARTOPTIONS -- options to the restart command.<br><br>    For example, if you always want 'start' to flush the conntrack<br>    table, then you would have:<br><br>           STARTOPTIONS="-p"<br><br>11) The Git repository has been reorganized to place the samples and<br>    manpages under their corresponding product directories. For<br>    example, trunk/manpage6 was moved to trunk/Shorewall6/manpages.<br><br>----------------------------------------------------------------------------<br>M I G R A T I O N   I S S U E S<br>----------------------------------------------------------------------------<br><br>1)  If you are migrating from Shorewall 4.2.x or earlier, please see<br>    http://www.shorewall.net/pub/shorewall/4.4/shorewall-4.4.27/releasenotes.txt<br><br>2)  The BLACKLIST section of the rules file has been eliminated. <br>    If you have entries in that file section, you must move them to the<br>    blrules file.<br><br>3)  This version of Shorewall requires the Digest::SHA1 Perl module.<br><br>        Debian: libdigest-sha1-perl<br>        Fedora: perl-Digest-SHA1<br>        OpenSuSE: perl-Digest-SHA1<br><br>4)  The generated firewall script now maintains the<br>    /var/lib/shorewall[6][-lite]/interface.status files used by SWPING<br>    and by LSM.<br><br></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2011-12-30
@@ -806,6 +1297,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -826,6 +1319,8 @@ Shorewall
 
 
 
+
+
                                                           4.4.26</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>         P R O B L E M S   C O R R E C T E D   I N   4 . 4 . 2 6<br>----------------------------------------------------------------------------<br><br>4.4.26.1<br><br>1)  The Perl module version numbers have now been updated to reflect<br>    changes in 4.4.26.<br><br>2)  The 4.4.26 rules compiler does not issue a warning when a<br>    capabilities file was generated with Shorewall 4.4.25, even though<br>    new capabilities were added in 4.4.26. This has been corrected so<br>    that a warning is generated.<br><br>3)  When TC_ENABLED=Shared, CLASSIFY rules could not be used in the<br>    tcrules file. Thanks to a patch from Chris Boot, this now works as<br>    expected.<br><br>4)  The quoted part of the progress message 'Provider "..." compiled'<br>    was inadvertently omitted by a change in Shorewall 4.4.23. That<br>    text has now been restored.<br><br>4.4.26<br><br>1)  This release includes all corrections included in 4.4.25.1 through<br>    .3.<br><br>2)  In 4.4.25, ACCEPT behaved in the BLACKLIST section the same way as<br>    in the other rules file sections. This could lead to connections<br>    being accepted inadvertently.<br><br>    Now, ACCEPT behaves like WHITELIST; that is, it exempts the packet<br>    from the remaining rules in the BLACKLIST section.<br><br>3)  Previously, Shorewall did not detect the ULOG and NFLOG<br>    capabilities. This lead to run-time failures during 'start' and<br>    'restart' as well as confusing error messages during compilation<br>    when ULOG or NFLOG was used when the LOG target was not available.<br><br>    ULOG and NFLOG are now detected capabilities so, if you use a<br>    capabilities file, you will need to regenerate it in order to use<br>    these log levels.<br><br>4)  The SAME tcrules target was broken in Shorewall 4.4.22. It now<br>    works correctly again.<br><br>5)  Previously, 'shorewall6 update' did not update shorewall6.conf. The<br>    command now works as expected.<br><br>6)  In earlier releases, the compiler was attempting to process the<br>    params file before it was aware of the setting of CONFIG_PATH. This<br>    could cause the params file to be missed if it was not located in<br>    /etc/shorewall[6] or in the directory named in the start<br>    (restart,compile,check,...) command.<br><br>    Now, /sbin/shorewall[6] passes $CONFIG_PATH to the compiler<br>    (/usr/share/shorewall/compiler.pl) in the new '--config_path'<br>    option.<br><br>----------------------------------------------------------------------------<br>               N E W   F E A T U R E S   I N   4 . 4 . 2 6<br>----------------------------------------------------------------------------<br><br>1)  A new 'blrules' file has been added as an alternative to rules in<br>    the BLACKLIST section of the rules file. When rules are present in<br>    both the blrules file and in the BLACKLIST section, those in<br>    blrules are processed first.<br><br>2)  A '-b' option has been added to the 'update' command. In addition<br>    to updating the shorewall.conf file (shorewall6.conf), this option<br>    causes the compiler to convert your current legacy blacklist<br>    configuration to use the new blrules file.<br><br>    Changes include:<br><br>    a) blrules is populated with entries equivalent to your existing<br>       blacklist file.<br><br>    b) Your existing blacklist file is renamed blacklist.bak.<br><br>    c) The 'blacklist' keyword is removed from your zones, interfaces<br>       and hosts files. When one of these files is modified, the<br>       unmodified original is saved in a .bak file.<br><br>    As part of this change, the 'blacklog' target is permitted in the<br>    blrules file when BLACKLIST_LOG_LEVEL is specified in<br>    shorewall.conf (shorewall6.conf). It logs the packet at the<br>    specified level, then disposes of it based on the setting of<br>    BLACKLIST_DISPOSITION.<br><br>3)  The Debian init files (with the exception of Shorewall-init) now<br>    support the 'status' command.<br><br>4)  This release formalizes the feature that has long been<br>    documented at http://www.shorewall.net/PacketMarking.html#Values.<br><br>    The WIDE_TC_MARKS and HIGH_ROUTE_MARKS options have traditionally<br>    been used to define the various fields in a packet/connection mark.<br>    But more flexible control is provided using these options.<br><br>       TC_BITS<br><br>           The number of bits at the least-significant end of the mark<br>           to be used for traffic shaping marking. May be zero.<br><br>       PROVIDER_BITS<br><br>           The number of bits in the mark to be used for provider<br>           marks. May be zero.<br><br>       PROVIDER_OFFSET<br><br>           The offset from the right (low-order end) of the provider<br>           number field. If non-zero, must be &gt;= TC_BITS. Shorewall<br>           automatically adjusts PROVIDER OFFSETs value to inforce this<br>           restriction. May be zero, in which case the TC mark field<br>           and Provider mark field overlay.<br><br>       MASK_BITS<br><br>           The number of low-order bits to be masked when clearing the<br>           traffic shaping mark. Must be &gt;= TC_BITS and &lt;=<br>           PROVIDER_OFFSET (provider that PROVIDER_OFFSET &gt; 0).<br><br>    Beginning with Shorewall 4.4.12, the field between MASK_BITS and<br>    PROVIDER_OFFSET can be used for any purpose you want.<br><br>    Beginning with Shorewall 4.4.13, the first unused bit from the<br>    right is used by Shorewall as an 'exclusion mark' which allows<br>    exclusion in CONTINUE, NONAT and ACCEPT+ rules.<br><br>    It is actually the values of the above four options that determine<br>    how Packet/Connection Marks are layed out. Their default values are<br>    derived from the settings of WIDE_TC_MARKS and HIGH_ROUTE_MARKS as<br>    shown in the table at<br>    http://www.shorewall.net/PacketMarking.html#Values.<br><br>    The 'shorewall update' ('shorewall6 update') command will supply<br>    values for these options based on the settings of WIDE_TC_MARKS and<br>    HIGH_ROUTE_MARKS.<br><br>    The 'shorewall show marks' ('shorewall6 show marks') command shows<br>    the range of each field in both decimal and hex.<br><br>    Example (TC_BITS=0, MASK_BITS=0, PROVIDER_BITS=2,<br>    PROVIDER_OFFSET=16, ZONE_BITS=4):<br><br>    	Shorewall 4.4.26 -  Mark Layout at gw - Sun Nov 20<br>           2:08:23 PST 2011<br><br>        Traffic Shaping: Not Enabled<br>    	User:1-65535 (0x1-0xffff) mask 0xffff<br>    	Provider:65536-196608 (0x10000-0x30000) mask 0x30000<br>    	Zone:262144-3932160 (0x40000-0x3c0000) mask 0x3c0000<br>    	Exclusion:4194304 mask 0x400000<br><br>    As of this release WIDE_TC_MARKS and HIGH_ROUTE_MARKS are<br>    deprecated.<br><br>5)  This release introduces limited support for using back-to-back veth<br>    devices to access a bridge.<br><br>    Consider this setup:<br><br>                                                 -- eth1 (zone1)<br>                                                /<br>       WAN ---- eth0      veth0 &lt;-&gt; veth1-- br0 --- eth2 (zone2)<br>                                                \<br>                                                 -- eth3 (zone3)<br><br>    In this configuration, it is veth0 that has an IP address; the<br>    bridge does not.<br><br>    Because veth1 is a port on br0, Netfilter allows filtering between<br>    that interface and each of the other ports. All connections from<br>    the firewall (fw) and the WAN ((net) enter the bridge through<br>    veth1. All traffic from zone1-zone3 enter the routing firewall<br>    through veth0.<br><br>    Note that, in this configuration, packets between zones1-zone3 and<br>    the rest of the world go through Netfilter twice. Assume that we<br>    associate veth0 with an ip zone called 'bridge' and veth1 with a<br>    bport zone called 'portal'. Then the two traversals of Netfilter<br>    are:<br><br>    a)  Between eth1-eth3 and veth1. Source zone is zone1-zone3 and the<br>        destination zone is 'portal'.<br><br>    b)  Between veth0 and the final destination. The source zone is<br>        bridge and the destination zone is either fw or net.<br><br>    A similar scenario occurs with traffic originating in the net or<br>    firewall zones and  destined for zone1-zone3.<br><br>    As you can see, the problem here is that in the first traversal, we<br>    know the real source zone but not the real destination zone; and in<br>    the second traversal, we know the real destination zone but not the<br>    real source zone.<br><br>    The solution allows us to know the real source zone during the<br>    second traversal.<br><br>    A new ZONE_BITS option is added to shorewall.conf<br>    (shorewall6.conf). Its value determines the number of bits of the<br>    packet mark to use for zone marks. When ZONE_BITS is non-zero,<br>    Shorewall automatically assigns a mark value to each zone (the<br>    firewall zone always has value 0). Zone marks are assigned to all<br>    zones except those that specify 'nomark' in the OPTION column of<br>    their zones file entry. In the above example, the bridge and portal<br>    zones would have 'nomark' specified.<br><br>    With ZONE_BITS and 'nomark' specified appropriately, now each<br>    packet from the 'bridge' zone has a packet mark that lets us know<br>    which of the three bport zones (zone1-zone3) the packet originated<br>    on.<br><br>    Similarly, packets entering the bridge through veth1 have a mark<br>    value that records whether the packet is from the net zone or the<br>    fw zone.<br><br>    As part of these changes, the compiler now accepts a zone name in<br>    the MARK column of the rules file, when ZONE_BITS is non-zero. This<br>    permits rules of this type:<br><br>    	    ACCEPT   bridge	net ...	; mark=zone2<br><br>    to control connections from zone2 to the net, and rules such as<br><br>       	    ACCEPT   portal     zone1 ...; mark=net <br><br>    to control connections from the net to zone1.<br><br>    One final note; DNAT rules should be placed in the first traversal<br>    (net-&gt;bridge on input).<br><br>    See http://www.shorewall.net/bridge-Shorewall-perl for a fuller<br>    example.<br><br>6)  This release introduces optimization category 16. When this<br>    category is enabled, sequences of 'compatible' rules are combined<br>    into a single rule.<br><br>    A sequence of rules is considered compatible if the rules differ<br>    only in their destination ports and comments.<br><br>    A sequence of combatible rules is often generated when macros are<br>    invoked in sequence.<br><br>    The ability to combine adjacent rules is limited by two factors:<br><br>    - Destination port lists may only be combined up to a maximum of 15<br>      ports, where a port-pair counts as two ports.<br><br>    - Rules may only be combined until the length of their concatinated<br>      comments reach 255 characters.<br><br>    When either of these limits would be exceeded, the current combined<br>    rule is emitted and the compiler attemts to combine rules beginning<br>    with the one that would have exceeded the limit.<br><br>    Adjacent combined comments are separated by ', '. Empty comments at<br>    the front of a group of combined comments are replaced by 'Others<br>    and'. Empty comments at the end of a group of combined comments are<br>    replaced by 'and others'.<br><br>    Example 1: Rules with comments "FOO", &lt;empty&gt; and "BAR" would<br>    	       result in the combined comment "FOO and others, BAR".<br><br>    Example 2: Rules with comments &lt;empty&gt;, "FOO" and "BAR" would reult<br>    	       in the combined comment "Others and FOO, BAR".<br><br>    Note: Optimize level 16 requires "Extended Multi-port Match" in your<br>    	  iptables and kernel.<br><br>7)  The 'enable' and 'disable' commands, previously supported only by<br>    the compiled firewall script, are now supported by the CLI programs<br>    (/sbin/shorewall, /sbin/shorewall-lite, etc.) as well.<br><br>    In earlier releases, these commands only allowed the provider to be<br>    specified by its physical interface name, thus making it impossible<br>    to enable/disable individual providers sharing a single<br>    interface. The commands now accept a provider name for all optional<br>    providers. For those that share an interface, only the provider<br>    name is accepted.<br><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2011-10-29
@@ -836,6 +1331,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -856,6 +1353,8 @@ Shorewall
 
 
 
+
+
                                                           4.4.24</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  This release includes all problem corrections from releases<br>    4.4.23.1-4.4.23.3.<br><br>2)  The 'fallback' option without =&lt;weight&gt; previously produced invalid<br>    'ip' commands.<br><br>----------------------------------------------------------------------------<br>           I I.  K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  Stateless NAT is now available in Shorewall6. See<br>    shorewall6-netmap(5) for details. Beta 2 added the ability to use<br>    exclusion in the NET1 column.<br><br>2)  /sbin/shorewall6 now supports the 'show rawpost' command.<br><br>3)  This release includes support for 'Condition Match' which is<br>    included in xtables-addons. Condition match allows rules to be<br>    predicated on the setting of a named switch in<br>    /proc/net/nf_condition/. <br><br>    See<br>    http://www.shorewall.net/configuration_file_basics.htm#Switches<br>    for details.<br><br>4)  With the preceding change, the rules file now has 14 columns. That<br>    makes it awkward to specify the last column as you have to insert<br>    the correct number of '-' to get the right column.<br><br>    To make that easier, Shorewall now allows you to specify columns<br>    using several (column-name,value) formats. See<br>     http://www.shorewall.net/configuration_file_basics.htm#Pairs for<br>    details.<br><br>5)  The generated script will now use the iptables/ip6tables -S command<br>    if available.<br><br>6)  The implementation of USE_DEFAULT_RT=Yes has been changed<br>    significantly. These changes include:<br><br>    a) A new BALANCE routing table with number 250 has been added.<br>    b) Routes to providers with the 'balance' option are added to the<br>       BALANCE table rather than the default table.<br>    c) This allows 'fallback' to work with USE_DEFAULT_RT.<br>    d) For optional interfaces, the 'fallback' option without a value<br>       now works the same as if 'fallback=1' had been specified.<br><br>    This change also corrected several problems with 'fallback' and<br>    enable/disable.<br><br>7)  Support has been added for TTL manipulation (HL in Shorewall6). <br>    See shorewall-tcrules(5) or shorewall6-tcrules(5) for details.<br><br></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2011-09-06
@@ -866,6 +1365,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -886,6 +1387,8 @@ Shorewall
 
 
 
+
+
                                                           4.4.22</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre><pre><span class="Apple-style-span" style="color: rgb(0, 0, 0); font-family: Arial; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; orphans: 2; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; font-size: medium;"><pre style="word-wrap: break-word; white-space: pre-wrap;">----------------------------------------------------------------------------<br>  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>4.4.22.3<br><br>1)  On older distributions where 'shorewall show capabilities'<br>    indicates 'Connection Tracking Match: Not Available', harmless Perl<br>    diagnostics like the following could be issued:<br><br>        Use of uninitialized value $list in pattern match (m//) <br>        at /usr/share/shorewall/Shorewall/Config.pm line 1273,<br>        &lt;$currentfile&gt; line 14.<br><br>        Use of uninitialized value $list in split <br>        at /usr/share/shorewall/Shorewall/Config.pm line 1275,<br>        &lt;$currentfile&gt; line 14.<br><br>2)  On older distributions where 'shorewall show capabilities'<br>    indicates 'Mangle FORWARD Chain: Not Available', entries in the ecn<br>    file generated the following Perl Diagnostic:<br><br>        Use of uninitialized value in hash element <br>	at /usr/share/shorewall/Shorewall/Chains.pm line 1119.<br><br>3)  Previously, if a provider interface was derived from an optional<br>    wildcard entry in /etc/shorewall/providers, then the interface was<br>    never considered to be usable.<br><br>    Example:<br><br>	/etc/shorewall/interfaces:<br><br>	#ZONE    INTERFACE   BROADCAST    OPTIONS<br>	net	 ppp+	     -		  optionsl<br><br>  	/etc/shorewall/providers:<br><br>	#PROVIDER  NUMBER  MARK  INTERFACE ...<br>	ISP1	   1	   1	 ppp0	   ...<br><br>4.4.22.2<br><br>1)  On older distributions where 'shorewall show capabilities'<br>    indicates 'Connection Tracking Match: Not Available', Shorewall<br>    4.4.22 and 4.4.22.1 generated invalid iptables-restore input.<br><br>2)  Previously, the compiler always placed '#!/bin/sh' on the first<br>    line of the generated script. It now uses the setting of<br>    SHOREWALL_SHELL on that line rather than '/bin/sh'. Note that<br>    SHOREWALL_SHELL defaults to '/bin/sh' so this change only affects<br>    those who specify a different shell.<br><br>4.4.22.1<br><br>1)  Previously, if the name of a zone began with 'all', then entries<br>    for that zone in /etc/shorewall/rules and /etc/shorewall6/rules<br>    treated the name the same as 'all'.<br><br>    This defect is present in Shorewall 4.4.13 through 4.4.22.<br><br>2)  Previously, when LOAD_HELPERS_ONLY=No, harmless iptables-restore<br>    warnings as follows could be generated:<br><br>        ...<br>        Running /usr/local/sbin/iptables-restore...<br>	--set option deprecated, please use --match-set<br>	--set option deprecated, please use --match-set<br>	IPv4 Forwarding Enabled<br>	...<br><br>3)  Potential SELinux issues have been corrected. From Orion Poplawski.<br><br>4.4.22<br><br>1)  Under rare conditions, long port lists (&gt;15 ports) could result in<br>    the following failure when optimization level 4 was enabled.<br><br>       Use of uninitialized value in numeric gt (&gt;) <br>       at /usr/share/shorewall/Shorewall/Chains.pm line 1264.<br><br>       ERROR: Internal error in<br>       Shorewall::Chains::decrement_reference_count at<br>       /usr/share/shorewall/Shorewall/Chains.pm line 1264<br><br>2)  All corrections included in Shorewall 4.4.21.1 (see below).<br><br>----------------------------------------------------------------------------<br>           I I.  K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>4.4.22.3<br><br>1)  When 'shorewall update' or 'shorewall6 update' results in no change<br>    to the .conf file, a message is issued, the .bak file is removed<br>    and the command terminates without error.<br><br>4.4.22<br><br>1)  Three new parameterized standard actions are included in this release.<br><br>        Invalid    - Packets in the INVALID connection tracking state<br>        Broadcast  - Broadcast and Multicast Packets<br>        NotSyn     - TCP packets that have the SYN flag set and all<br>        	     other flags reset.<br> <br>    The standard default Drop and Reject actions have been modified to<br>    use these new actions.<br><br>    Each accepts two parameters:<br><br>    a) Action to perform on matching packets. Must be ACCEPT, DROP or<br>       REJECT. Default is DROP.<br>    b) 'audit' flag. If 'audit', then the action will be audited.<br><br>    The new actions deprecate the following built-in actions:<br><br>    	allowBcast     - use Broadcast(ACCEPT)<br>	allowInvalid   - use Invalid(ACCEPT)<br>    	dropInvalid    - use Invalid(DROP)<br>	dropBroadcast  - use Broadcast(DROP)<br>	dropNotSyn     - use NotSyn(DROP)<br>	rejNotSyn      - use NotSyn(REJECT)<br><br>2)  Up to this point, the Perl-based compiler has stored rules<br>    internally in iptables/ip6tables command strings. This has<br>    made the optimizing the ruleset difficult and has made the<br>    optimizer the most defect-dense part of the code.<br>    <br>    This release marks to first step toward converting the compiler to<br>    use an internal rule representation that is easier to optimize and<br>    that is easy to convert to iptables/ip6tables commands effeciently.<br><br>    The parser still generates iptables/ip6table rules which are then<br>    converted into the internal form.<br><br>3)  Optimize level 8 causes chains that are identical to another chain<br>    to be deleted, and their references are replace by references to<br>    the other chain. This can lead to confusion when looking at the<br>    generated ruleset. For example, traffic going from the 'loc' zone<br>    to the 'dmz' zone may now be passing through a chain named<br>    'wan2dmz'!<br><br>    To eliminate this confusion, the compiler now generates a<br>    synthetic name for the combined chains, consisting of "~comb"<br>    followed by an integer (e.g., "~comb1", "~comb2", etc.).<br></pre></span></pre><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2011-06-05
@@ -896,6 +1399,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -916,6 +1421,8 @@ Shorewall
 
 
 
+
+
                                                           4.4.20</strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>      P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  Previously, when a device number was explicitly specified in<br>    /etc/shorewall/tcdevices, all unused numbers less than the one<br>    specified were unavailable for allocation to following entries that<br>    did not specify a number. Now, the compiler selects the lowest<br>    unallocated number when no device number is explicitly allocated.<br><br>2)  The obsolete PKTTYPE option has been removed from shorewall.conf<br>    and the associated manpage.<br><br>3)  The iptables 1.4.11 release produces an error when negative numbers<br>    are specified for IPMARK mask values. Shorewall now converts such<br>    numbers to their 32-bit hex equivalent.<br><br>4)  Previously, before /etc/shorewall6/params was processed, the<br>    IPv4 Shorewall libraries (/usr/share/shorewall/lib.*) were<br>    loaded rather that the IPv6 versions (/usr/share/shorewall6/lib.*).<br>    Now, the correct libraries are loaded.<br><br>5)  Shorewall now sets /proc/sys/net/bridge/bridge_nf_call_iptables or<br>    /proc/sys/net/bridge/bridge_nf_call_ip6tables when there are<br>    interfaces with the 'bridge' option. This insures that netfilter<br>    rules are invoked for bridged traffic. Previously, Shorewall was<br>    not setting these flags with the possible result that a<br>    bridge/firewall would not work properly.<br><br>6)  Problem corrections released in 4.4.19.1-4.4.19.4 (see below)<br>    are also included in this release.<br><br>----------------------------------------------------------------------------<br>            K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  The implementation of the environmental variables LIBEXEC and<br>    PERLLIB that was introduced in 4.4.19 has been changed<br>    slightly. The installers now allow absolute path names to be<br>    supplied in these variables so that the executables and/or Perl<br>    modules may be installed under a top-level directory other than<br>    /usr. The change is compatible with 4.4.19 in that if a relative<br>    path name is supplied, then '/usr/' is prepended to the supplied<br>    name.<br><br>2)  A new ACCOUNTING_TABLE option has been added to shorewall.conf and<br>    shorewall6.conf. The setting determines the Netfilter table (filter<br>    or mangle) where accounting rules are created.<br><br>    When ACCOUNTING_TABLE=mangle, the allowable accounting file<br>     sections are:<br><br>        PREROUTING<br>        INPUT<br>        OUTPUT<br>        FORWARD<br>        POSTROUTING<br><br>    Present sections must appear in that order.<br><br>3)  An NFLOG 'ACTION' has been added to the accounting file to allow<br>    sending matching packets (or the leading part of them) to backend<br>    accounting daemons via a netlink socket.<br><br>4)  A 'whitelist' option has been added to the blacklist file. When<br>    'whitelist' is specified, packets/connections matching the entry<br>    are not matched against the entries which follow. No logging of<br>    whitelisted packets/connections is performed.<br><br>5)  Support for the AUDIT target has been added. AUDIT is a feature of<br>    the 2.6.39 kernel and iptables 1.4.10 that allows security auditing<br>    of access decisions.<br><br>    The support involves the following:<br><br>    a)  A new "AUDIT Target" capability is added and is required for<br>        auditing support. To use AUDIT support with a capabilities<br>        file, that file must be generated using this or a later<br>        release.<br><br>        Use 'shorewall show capabilities' after installing this release<br>        to see if your kernel and iptables support the AUDIT target.<br><br>    b)  In /etc/shorewall/policy's POLICY column, the policy (and<br>        default action, if any) may be followed by ':audit' to cause<br>        applications of the policy to be audited. This means that any<br>        NEW connection that does not match any rule in the rules file<br>        or in the applicable 'default action' will be audited.<br><br>        Only ACCEPT, DROP and REJECT policies may be audited.<br><br>        Example:<br><br>        #SOURCE DEST    POLICY          LOG<br>        #                               LEVEL<br>        net     fw      DROP:audit<br><br>        It is allowed to also specify a log level on audited policies<br>        resulting in both auditing and logging.<br><br>    c)  Three new builtin actions that may be used in the rules file,<br>        in macros and in other actions.<br><br>        A_ACCEPT - Audits and accepts the connection request<br>        A_DROP   - Audits and drops the connection request<br>        A_REJECT - Audits and rejects<br><br>        A log level may be supplied with these actions to<br>        provide both auditing and logging.<br><br>        Example:<br><br>        A_ACCEPT:info   loc     net     ...<br><br>    d)  The BLACKLIST_DISPOSITION, MACLIST_DISPOSITION and<br>        TCP_FLAGS_DISPOSITION options may be set as follows:<br><br>        BLACKLIST_DISPOSITION         A_DROP or A_REJECT<br>        MACLIST_DISPOSITION           A_DROP <br>                                      A_REJECT, unless<br>                                                MACLIST_TABLE=mangle<br>        TCP_FLAGS_DISPOSITION         A_DROP or A_REJECT<br><br>    e)  A SMURF_DISPOSITION option has been added to<br>        shorewall.conf. The default value is DROP; if the option is set<br>        to A_DROP, then dropped smurfs are audited.<br><br>    f)  An 'audit' option has been added to the<br>        /etc/shorewall/blacklist file which causes the packets matching<br>        the entry to be audited. 'audit' may not be specified together<br>        with 'whitelist'.<br><br>    g)  The builtin actions (dropBroadcast, rejNonSyn, etc.) now support<br>        an 'audit' parameter which causes all ACCEPT, DROP and REJECTs<br>        performed by the action to be audited.<br><br>        Note: The builtin actions are those actions listed in the<br>        output of 'shorewall show actions' with names that begin with a<br>        lower-case letter.<br><br>        Example:<br><br>                #ACTION                 SOURCE          DEST<br>                rejNonSyn(audit)        net             all<br><br>    h)  There are audited versions of the standard Default Actions<br>        named A_Drop and A_Reject. Note that these audit everything<br>        that they do so you will probably want to make your own copies<br>        and modify them to only audit the packets that you care about. <br><br>6)  Up to this release, the behaviors of 'start -f' and 'restart -f'<br>    has been inconsistent. The 'start -f' command  compares the<br>    modification times of /etc/shorewall[6] with<br>    /var/lib/shorewall[6]/restore while 'restart -f' compares with<br>    /var/lib/shorewall[6]/firewall.<br><br>    To make the two consistent, a new LEGACY_FASTSTART option has been<br>    added. The default value when the option isn't specified is<br>    LEGACY_FASTSTART=Yes which preserves the old behavior. When<br>    LEGACY_FASTSTART=No, 'start -f' and 'restart -f' both compare with<br>    /var/lib/shorewall[6]/firewall.<br><br>7)  A '-c' (compile) option has been added to the 'start' and 'restart'<br>    commands in both Shorewall and Shorewall6. It overrides the setting<br>    of AUTOMAKE and unconditionally forces a recompilation of the<br>    configuration.<br><br>    When both -c and -f are specified, the result is determined by the<br>    option that appears last.<br><br>8)  Shorewall and Shorewall6 no longer depend on 'make'.<br><br>9)  A '-T' (trace) option has been added to the 'check' and 'compile'<br>    commands. When a warning or error message is generated, a Perl<br>    stack trace is included to aid in isolating the source of the<br>    message.<br><br>10) The Shorewall and Shorewall6 configuration files (including the<br>    samples) may now be annotated with documentation from the associated<br>    manpage. <br><br>    The installers for these two packages support a -a (annotated)<br>    option that installs annotated versions of the packages. Both<br>    versions are available in the configfiles directory within the<br>    tarball and in the Sample directories.<br><br>11) The STATE subcolumn of the secmarks file now allows the values 'I'<br>    which will match packets in the INVALID state, and 'NI'<br>    which will match packets in either NEW or INVALID state.<br><br>12) Certain attacks can be best defended through use of one of these<br>    two measures.<br><br>    a)  rt_filter (Shorewall's routefilter). Only applicable to IPv4<br>        and can't be used with some multi-ISP configurations.<br><br>    b)  Insert a DROP rule that prevents hairpinning (routeback). The<br>        rule must be inserted before any ESTABLISHED,RELATED firewall<br>        rules. This approach is not appropriate for bridges and other<br>        cases, where the 'routeback' option is specified or implied.<br><br>    For non-routeback interfaces, Shorewall and Shorewall6 will now<br>    insert a hairpin rule, provided that the routefilter option is not<br>    specified. The rule will dispose of hairpins according to the<br>    setting of two new options in shorewall.conf and shorewall6.conf:<br><br>    SFILTER_LOG_LEVEL<br>        Specifies the logging level; default is 'info'. To omit<br>        logging, specify FILTER_LOG_LEVEL=none.<br><br><br>    SFILTER_DISPOSITION<br>        Specifies the disposition. Default is DROP and the possible<br>        values are DROP, A_DROP, REJECT and A_REJECT.<br><br>    To deal with bridges and other routeback interfaces , there is now<br>    an 'sfilter' option in /shorewall/interfaces and<br>    /etc/shorewall6/interfaces.<br><br>    The value of the 'sfilter' option is a list of network addresses<br>    enclosed in in parentheses. Where only a single address is listed,<br>    the parentheses may be omitted. When a packet from a<br>    source-filtered address is received on the interface, it is<br>    disposed of based on the new SFILTER_ options described above.<br><br>   For a bridge or other routeback interface, you should list all of<br>    your other local networks (those networks not attached to the<br>    bridge) in the bridge's sfilter list.<br><br>    Example:<br><br>        My DMZ is 2001:470:b:227::40/124<br><br>        My local interface (br1) is a bridge.<br><br>        In /etc/shorewall6/interfaces, I have:<br><br>        #ZONE INTERFACE BROADCAST OPTIONS<br>        loc   br1       -         sfilter=2001:470:b:227::40/124<br><br><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></strong></pre>
     <h5><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong><strong>2011-04-12
@@ -926,6 +1433,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
@@ -946,6 +1455,8 @@ Shorewall
 
 
 
+
+
                       4.4.18</strong></strong></strong></strong></strong></strong></strong></strong></h5>
     <pre>----------------------------------------------------------------------------<br>      P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>4.4.18 Final<br><br>1)  Previously, if an IPv6 host address (no "/&lt;vlsm&gt;") was used in a<br>    context where a network address is allowed, the compiler failed to<br>    supply the default &lt;vlsm&gt; of 128. This could lead to startup errors<br>    and/or Perl errors such as:<br><br>           Use of uninitialized value $mask in concatenation (.) or<br>           string at /usr/share/shorewall/Shorewall/Tc.pm line 979,<br>           &lt;$currentfile&gt; line 11.<br><br>2)  The &lt;burst&gt; option for the IN-BANDWIDTH column of tcdevices was<br>    previously not recognized. That functionality has been restored.<br><br>3)  If an interface mentioned in the tcfilters file was not up when<br>    Shorewall was started or restarted, then the command would fail<br>    at run-time with a 'tc' error message.<br><br>4.4.18 RC 1<br><br>1)  None.<br><br>4.4.18 Beta 4<br><br>1)  Edting of the MARK column has been tighened to catch errors at<br>    compile time rather than at run time.<br><br>2)  The MODULE_SUFFIX default has been changed to "ko ko.gz o o.gz gz"<br>    to get the most common suffixes at the front of the list. It is<br>    still recommended that you modify this setting to include only the<br>    suffix(es) used on your system. Current distributions use 'ko'<br>    almost exclusively.<br><br>4.4.18 Beta 2<br><br>1)  Previously, the 'local' option in /etc/shorewall6/providers would<br>    produce an 'ip route add' command containing an IPv4 address. It now<br>    correctly uses the equivalent IPv6 address. Note that this option<br>    is still undocumented for use with IPv6.<br><br>2)  When optimize level 4 was set, the optimizer mis-handled rules of the<br>    form:<br><br>        -A &lt;chain1&gt; -j &lt;chain2&gt; -m comment ...<br><br>    when such a rule was the only rule in a chain.<br><br>4.4.18 Beta 1<br><br>None.<br></pre>
     <pre>----------------------------------------------------------------------------<br>            K N O W N   P R O B L E M S   R E M A I N I N G<br>----------------------------------------------------------------------------<br><br>1)  On systems running Upstart, shorewall-init cannot reliably secure<br>    the firewall before interfaces are brought up.<br><br>----------------------------------------------------------------------------<br>      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E<br>----------------------------------------------------------------------------<br><br>1)  The modules files are now just a driver that INCLUDEs several new<br>    files and one old file:<br><br>    - /usr/share/shorewall[6]/modules.essential  # Essential modules<br>    - /usr/share/shorewall[6]/modules.xtables    # xt_ modules<br>    - /usr/share/shorewall[6]/helpers            # Existing file<br>    - /usr/share/shorewall/ipset                 # ipset modules<br>    - /usr/share/shorewall[6]/modules.tc         # Traffic Shaping<br>    - /usr/share/shorewall[6]/modules.extensions # Other extensions<br><br>    This should make it easier to configure your own<br>    /etc/shorewall[6]/modules file that won't be obsolete when you<br>    upgrade your Shorewall/Shorewall6 installation.<br><br>    For example, if you don't use traffic shaping or ipsets, you can<br>    remove those from your copy of the modules file (copy in<br>    /etc/shorewall/).<br><br>2)  Traditionally, the root of the Shorewall accounting rules has been<br>    the 'accounting' chain. Having a single root chain has drawbacks:<br><br>    - Many rules are traversed needlessly (they could not possibly<br>      match traffic).<br>    - At any time, the Netfilter team could begin generating errors<br>      when loading those same rules.<br>    - MAC addresses may not be used in the accounting rules.<br>    - The 'accounting' chain cannot be optimized when<br>      OPTIMIZE_ACCOUNTING=Yes.<br><br>    In addition, currently the rules may be defined in any order so the<br>    rules compiler must post-process the ruleset to alert the user to<br>    unreferenced chains.<br><br>    Beginning with Shorewall 4.4.18, the accounting structure can be<br>    created with three root chains:<br><br>    - accountin:  Rules that are valid in the INPUT chain (may not<br>      specify an output interface). <br>    - accountout: Rules that are valid in the OUTPUT chain (may not<br>      specify an input interface or a MAC address).<br>    - accountfwd: Other rules.<br><br>    The new structure is enabled by sectioning the accounting file in a<br>    manner similar to the rules file.  <br><br>    The sections are INPUT, OUTPUT and FORWARD and must appear in that<br>    order (although any of them may be omitted). The first<br>    non-commentary record in the accounting file must be a section<br>    header when sectioning is used.<br><br>    When sections are enabled:<br><br>    - You must jump to a user-defined accounting chain before you can<br>      add rules to that chain. This eliminates the possibility of<br>      unreferenced chains.<br>    - You may not specify an output interface in the INPUT section.<br>    - In the OUTPUT section:<br>      - You may not specify an input interface<br>      - You may not jump to a chain defined in the INPUT section that<br>        specifies an input interface<br>      - You may not specify a MAC address<br>      - You may not jump to a chain defined in the INPUT section that<br>        specifies specifies a MAC address.<br>    - The default value of the CHAIN column is:<br>      - 'accountin' in the INPUT section<br>      - 'accountout' in the OUTPUT section<br>      - 'accountfwd' in the FORWARD section<br>    - Traffic addressed to the firewall goes through the rules defined<br>      in the INPUT section.<br>    - Traffic originating on the firewall goes through the rules<br>      defined in the OUTPUT section.<br>    - Traffic being forwarded through the firewall goes through the<br>      rules defined in the FORWARD section.<br><br>    As part of this change, the USER/GROUP column must now be empty<br>    except in the OUTPUT section. This is consistent with recent<br>    Netfilter releases which disallow the owner match in rules<br>    reachable from the INPUT and FORWARD hooks.<br><br>3)  Internals Change: The Policy.pm module has been merged into the<br>    Rules.pm module</pre>
@@ -957,6 +1468,8 @@ Shorewall
 
 
 Shorewall
+
+
 
 
 
