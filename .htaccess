@@ -1,0 +1,6 @@
+# These are the options that need to be enabled for the Server Side Includes.
+# If the .htaccess configuration is disabled, these configuration directives
+# need to appear in the Apache configuration.
+Options +Includes
+XBitHack On
+
