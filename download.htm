@@ -1,98 +1,78 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
   <head>
-    <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link title="style" rel="stylesheet" href="html.css" type="text/css" />
     <title>Download</title>
-    <meta name="CREATED" content="20060304;10324500">
-    <meta name="CHANGEDBY" content="Tom Eastep">
-    <meta name="CHANGED" content="20060310;20345500">
-    <meta http-equiv="Content-Language" content="en-us">
   </head>
-  <body dir="ltr" lang="en-US">
-    <h1 align="left">Shorewall Download<br>
-    </h1>
-    <hr style="width: 100%; height: 2px;">
-    <table style="text-align: left; width: 100%;" border="0"
-      cellpadding="2" cellspacing="0">
-      <tbody>
-        <tr>
-          <td style="vertical-align: top; font-weight: bold;"><a
-              href="#Distros">Package Information</a><a href="#Distros"><br>
-            </a> </td>
-          <td style="vertical-align: top; font-weight: bold;"><a
-              href="#Distros">Distribution-specific Download Sites<br>
-            </a></td>
-          <td style="vertical-align: top;"><a href="#Sites"><span
-                style="font-weight: bold;">Standard Download Sites</span></a><br>
-          </td>
-          <td style="vertical-align: top;"><a href="#Updates"><span
-                style="font-weight: bold;">Finding Updates that Correct
-                Known Problems</span></a><br>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <hr><span style="font-weight: bold;">2012-11-26</span>
+  <body>
+    <!--#include virtual="header.inc" -->
+    <!--#include virtual="sidebar_left.inc" -->
+    <!--#include virtual="div_main_open.inc" -->
+    <!--#include virtual="div_content_open.inc" -->
+
+    <h1>Shorewall Download</h1>
+
+    <!--#config timefmt="%Y-%m-%d" -->
+    <p><!--#flastmod file="download.htm" --></p>
+
+    <hr />
+
+    <h3><a name="Contents"></a>Contents</h3>
+
+    <dl>
+      <dt><a href="#Which">Package Information</a></dt><dd></dd>
+      <dt><a href="#Distros">Distribution-specific Download Sites</a></dt><dd></dd>
+      <dt><a href="#Sites">Standard Download Sites</a></dt><dd></dd>
+      <dt><a href="#Updates">Finding Updates that Correct Known Problems</a></dt><dd></dd>
+    </dl>
+
+    <hr />
+    
     <h2><a name="Which"></a>Package Information</h2>
-    <p><b>Before trying to install, we strongly urge you to read and
-        print a copy of the <a href="shorewall_quickstart_guide.htm">Shorewall
 
+    <p class="strong">Before trying to install, we strongly urge you to read and print a copy of the <a href="shorewall_quickstart_guide.htm">Shorewall QuickStart Guide</a> for the configuration that most closely matches your own.</p>
 
+    <p>The documentation in both XML and HTML formats is available for download from the Download Sites listed <a href="#Sites">below</a>.</p>
 
-
-
-
-
-
-
-
-
-
-
-          QuickStart Guide</a> for the configuration that most closely
-        matches your own.</b> </p>
-    <p>The documentation in both XML and HTML formats is available for
-      download from the Download Sites listed in the<a href="#Sites">
-        table below</a>.</p>
-    <p><font color="#ff0000"><b>NOTICE: There are three current
-          Shorewall Release Series:</b></font></p>
+    <p class="warning">NOTICE: There are three current Shorewall Release Series:</p>
     <ul>
-      <li> The STABLE release series is 4.5. Choose this release if you
-        value stability and good documentation. </li>
-      <li>The prior STABLE release series is 4.4. We release updates to
-        this series to correct problems but usually don't make
-        enhancements to it.&nbsp;</li>
+      <li>The STABLE release series is 4.5. Choose this release if you value
+      stability and good documentation.</li>
+      <li>The prior STABLE release series is 4.4. We release updates to this
+      series to correct problems but usually don't make enhancements to
+      it.</li>
       <li>The Development release is generally a 4.5.x Beta; see the <a
-          href="/">Home Page</a>. Chose this release if you want to help
-        shake out the next Shorewall stable release. The Developement
-        release is found in the 'development/4.5' directory on the
-        download sites. </li>
+        href="/">Home Page</a>. Chose this release if you want to help shake
+      out the next Shorewall stable release. The Developement release is found
+      in the 'development/4.5' directory on the download sites.</li>
     </ul>
-    For additional information, see this article about the <a
-      href="ReleaseModel.html">Shorewall Release Model</a>.
-    <p>In Shorewall version <span style="font-weight: bold;">4.5.*</span>,
+
+    <p>For additional information, see this article about the <a
+      href="ReleaseModel.html">Shorewall Release Model</a>.</p>
+
+    <p>In Shorewall version <span class="strong">4.5.*</span>,
       the common Shell libraries have been segregated into a separate
       Shorewall-core package. With Shorewall 4.5 onward, there are six
-      packages:<br>
-    </p>
+      packages:</p>
     <ul>
-      <li><span style="font-weight: bold;">Shorewall-core</span> --
+      <li><span class="strong">Shorewall-core</span> --
         Required to install Shorewall, Shorewall6, Shorewall-lite or
         Shorewall6-lite.<br>
-        <span style="font-weight: bold;"></span></li>
-      <li><span style="font-weight: bold;">Shorewall </span>-- Together
+        <span class="strong"></span></li>
+      <li><span class="strong">Shorewall </span>-- Together
         with Shorewall-core, includes everything needed to create an
         IPv4 firewall.</li>
-      <li><span style="font-weight: bold;">Shorewall6 </span>--
+      <li><span class="strong">Shorewall6 </span>--
         Requires the Shorewall package and adds the capability to create
         an IPv6 firewall.</li>
-      <li><span style="font-weight: bold;">Shorewall-lite</span> -- a
+      <li><span class="strong">Shorewall-lite</span> -- a
         light-weight Shorewall version that will run compiled firewall
         scripts generated on a system with Shorewall installed.</li>
-      <li><span style="font-weight: bold;">Shorewall6-lite</span> -- a
+      <li><span class="strong">Shorewall6-lite</span> -- a
         light-weight Shorewall6 version that will run compiled firewall
         scripts generated on a system with Shorewall6 installed.</li>
-      <li><span style="font-weight: bold;">Shorewall-init</span> -- an
+      <li><span class="strong">Shorewall-init</span> -- an
         add-on to any of the above packages that allows the firewall
         state to be altered in reaction to interfaces coming up and
         going down. Where <a href="http://upstart.ubuntu.com/">Upstart</a>
@@ -101,27 +81,28 @@
         interfaces.<br>
       </li>
     </ul>
-    <p>In Shorewall version <span style="font-weight: bold;">4.4.*</span>,
+
+    <p>In Shorewall version <span class="strong">4.4.*</span>,
       the Shorewall-common, Shorewall-shell and Shorewall-perl packages
       are discontinued and replaced with a single <span
-        style="font-weight: bold;">Shorewall</span> package which
+        class="strong">Shorewall</span> package which
       combines the functions of Shorewall-common and Shorewall-perl. The
       shell-based compiler is retired. With Shorewall 4.4, there are
-      five packages:<br>
-    </p>
+      five packages:</p>
+
     <ul>
-      <li><span style="font-weight: bold;">Shorewall </span>-- Includes
+      <li><span class="strong">Shorewall </span>-- Includes
         everything needed to create an IPv4 firewall.</li>
-      <li><span style="font-weight: bold;">Shorewall6 </span>--
+      <li><span class="strong">Shorewall6 </span>--
         Requires the Shorewall package and adds the capability to create
         an IPv6 firewall.</li>
-      <li><span style="font-weight: bold;">Shorewall-lite</span> -- a
+      <li><span class="strong">Shorewall-lite</span> -- a
         light-weight Shorewall version that will run compiled firewall
         scripts generated on a system with Shorewall installed.</li>
-      <li><span style="font-weight: bold;">Shorewall6-lite</span> -- a
+      <li><span class="strong">Shorewall6-lite</span> -- a
         light-weight Shorewall6 version that will run compiled firewall
         scripts generated on a system with Shorewall6 installed.</li>
-      <li><span style="font-weight: bold;">Shorewall-init</span> -- an
+      <li><span class="strong">Shorewall-init</span> -- an
         add-on to any of the above packages that allows the firewall
         state to be altered in reaction to interfaces coming up and
         going down. Where <a href="http://upstart.ubuntu.com/">Upstart</a>
@@ -129,54 +110,39 @@
         the firewall in a safe state prior to bringing up the network
         interfaces.</li>
     </ul>
-    <p>In Shorewall version <span style="font-weight: bold;">4.2.*</span>,
-      there are six packages:<br>
-    </p>
+
+    <p>In Shorewall version <span class="strong">4.2.*</span>,
+      there are six packages:</p>
+
     <ul>
-      <li><span style="font-weight: bold;">Shorewall-shell</span> -- the
+      <li><span class="strong">Shorewall-shell</span> -- the
         legacy Shorewall configuration compiler written in Bourne Shell.
-        Not recommended for new installations.<br>
-      </li>
-      <li><span style="font-weight: bold;">Shorewall-perl</span> -- an
+        Not recommended for new installations.</li>
+      <li><span class="strong">Shorewall-perl</span> -- an
         implementation of the Shorewall configuration compiler written
         in the Perl programming language. This compiler is much faster
         than Shorewall-shell and produces a firewall script that runs
         faster. It is the preferred compiler for new Shorewall
         installations.</li>
-      <li><span style="font-weight: bold;">Shorewall-common</span> -- A
+      <li><span class="strong">Shorewall-common</span> -- A
         base package required by both Shorewall-shell and
         Shorewall-perl.</li>
-      <li><span style="font-weight: bold;">Shorewall-lite</span> -- a
+      <li><span class="strong">Shorewall-lite</span> -- a
         light-weight Shorewall version that will run compiled firewall
         scripts generated on a system with one of the compiler packages
         installed.</li>
-      <li><span style="font-weight: bold;">Shorewall6</span> -- Provides
+      <li><span class="strong">Shorewall6</span> -- Provides
         /sbin/shorewall6 for controlling an IPv6 firewall. Requires
-        Shorewall-common and Shorewall-perl,&nbsp; 4.2.4 or later.<br>
-      </li>
-      <li><span style="font-weight: bold;">Shorewall6-lite</span> -- a
+        Shorewall-common and Shorewall-perl, 4.2.4 or later.</li>
+      <li><span class="strong">Shorewall6-lite</span> -- a
         light-weight Shorewall6 version that will run compiled firewall
         scripts generated on a system with Shorewall6 installed.</li>
     </ul>
-    To summarize:
+
+    <p>To summarize:</p>
+
     <ul>
-      <li>If you are installing <span style="font-weight: bold;">Shorewall
-4.4
-
-
-
-
-
-
-
-
-
-
-
-
-
-          or later</span>:</li>
-      <li>
+      <li>If you are installing <span class="strong">Shorewall 4.4 or later</span>:
         <ul>
           <li>On at least one system in your network, you must install
             the Shorewall package. If you need IPv6 firewalls then you
@@ -185,53 +151,23 @@
             your firewall system.</li>
           <li>If you have more than one firewall, you may wish to
             install Shorewall (and possibly Shorewall6) on a single <span
-              style="font-style: italic;">administrative</span> system
+              class="strong">administrative</span> system
             and install Shorewall-lite and/or Shorewall6-lite on the
             firewalls. Doing so will allow for centralized
             administration and configuration of the firewalls.</li>
         </ul>
       </li>
-      <li>If you are installing <span style="font-weight: bold;">Shorewall
-4.2
-
-
-
-
-
-
-
-
-
-
-
-
-
-          or earlier</span>:<br>
-      </li>
-      <li>
+      <li>If you are installing <span class="strong">Shorewall 4.2 or earlier</span>:
         <ul>
           <li>On at least one system in your network, you must install
             one or both of the compilers (Shorewall-shell and/or
-            Shorewall-perl; <span style="font-weight: bold;">Shorewall-perl
-
-
-
-
-
-
-
-
-
-
-
-
-
+            Shorewall-perl; <span class="strong">Shorewall-perl
               is highly recommended</span>), the Shorewall-common
             package and possibly the Shorewall6 package.</li>
           <li>If you only have a single firewall, then that system
             should be your firewall system.</li>
           <li>If you have more than one firewall, you may wish to
-            install one or both of the compilers on a single <em>administrative</em>
+            install one or both of the compilers on a single <span class="strong">administrative</span>
             system and install Shorewall-lite and/or Shorewall6-lite on
             the firewalls. Doing so will allow for centralized
             administration and configuration of the firewalls.</li>
@@ -241,8 +177,11 @@
         </ul>
       </li>
     </ul>
+
     <p>Here are the <a href="Install.htm">installation instructions</a>.</p>
+
     <h2><a name="Distros"></a>Distribution-specific Download Sites</h2>
+
     <p>Once you've printed the appropriate QuickStart Guide, download
       the appropriate Packages:</p>
     <ul>
@@ -250,68 +189,51 @@
         required) or if you want a generic RPM,<span style="font-weight:
           bold;"> </span>then use the <a href="#Sites">Standard Sites</a>.<br>
       </li>
-      <li>If you run <a href="http://www.debian.org/"><b>Debian</b></a>
+      <li><p>If you run <a href="http://www.debian.org/"><b>Debian</b></a>
         and would like a .deb package, Shorewall is included in the <a
           href="http://packages.debian.org/stable/net/">Debian Stable
           Branch</a>, the <a
           href="http://packages.debian.org/testing/net/">Debian Testing
           Branch</a> and the <a
           href="http://packages.debian.org/unstable/net/">Debian
-          Unstable Branch</a>. <br>
-        <br>
-        Additionally, packages for the current Debian stable release are
+          Unstable Branch</a>.</p>
+
+        <p>Additionally, packages for the current Debian stable release are
         available from the package maintainer's <a
-          href="http://people.connexer.com/%7Eroberto/debian/">personal
+          href="http://people.connexer.com/~roberto/debian/">personal
           page</a>. Those packages are almost always more up-to-date
-        than the ones in the Debian Stable Branch.<br>
+        than the ones in the Debian Stable Branch.</p>
       </li>
       <li>
-        <p style="margin-bottom: 0in;">Simon Matter provides RPMs
-          tailored for <b>Redhat</b> and <b>Fedora</b>. You can <a
-            href="http://www.invoca.ch/pub/packages/shorewall/">download
-            them from his site</a>.</p>
+        Simon Matter provides RPMs tailored for <span class="strong">Redhat</span> and <span class="strong">Fedora</span>. You can <a href="http://www.invoca.ch/pub/packages/shorewall/">download them from his site</a>.
       </li>
       <li>
-        <p style="margin-bottom: 0in;">If you run <a
-            style="font-weight: bold;" href="Ubuntu">Ubuntu,</a>
+        If you run <a href="http://www.ubuntu.com">Ubuntu</a>,
           Benjamin Montgomery maintains a <a
-            href="https://launchpad.net/%7Ebmonty/+archive/ppa">repository
-
-
-
-
-
-
-
-
-
-
-
-
-
+            href="https://launchpad.net/~bmonty/+archive/ppa">repository
             for Hardy Heron and Jaunty Jackalope</a>.</p>
       </li>
       <li>
-        <p style="margin-bottom: 0in;">If you run <a
-            href="http://www.opensuse.org/"><span style="font-weight:
-              bold;">OpenSuSE</span></a> starting with the <a
+        If you run <a href="http://www.opensuse.org/">OpenSuSE</a>
+        starting with the <a
             href="http://software.opensuse.org/121/en">12.1 version of
             openSUSE</a> shorewall is included in the distro. For the
-          uptodate RPMs of shorewall the following repositories are
-          available:<br>
-          <br>
-          <a
-href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4</a><br>
-          <br>
-          <a
-href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1</a><br>
-          <br>
-          <a
-href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory</a><br>
-          <br>
-        </p>
+          up to date RPMs of shorewall the following repositories are
+          available:
+
+          <ul>
+            <li><a
+              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4</a>
+            </li>
+            <li><a
+              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1</a>
+            </li>
+            <li> <a
+              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory</a>
+            </li>
+          </ul>
       </li>
-      <li>If you run a <b>SuSE, Linux PPC</b>, <b>Trustix</b> or <b>TurboLinux</b>
+      <li>If you run a <span class="strong">SuSE, Linux PPC</span>, <span class="strong">Trustix</span> or <span class="strong">TurboLinux</span>
         distribution with a 2.4 or 2.6 kernel, you can use the <a
           href="download.htm#Sites">standard RPM version</a> (note: the
         RPM should also work with other distributions that store init
@@ -324,345 +246,219 @@ href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Fac
           href="Install.htm">Installation Instructions</a> if you have
         problems installing the RPM.</li>
       <li>
-        <p style="margin-bottom: 0in;"><a href="http://www.mandriva.com"><span
-              style="font-weight: bold;">Mandriva</span></a> users may
+        <a href="http://www.mandriva.com">Mandriva</a> users may
           install Shorewall using the command 'urpmi shorewall' ('urmpi
-          shorewall6, etc.).<br>
-          <br>
-        </p>
+          shorewall6, etc.).
       </li>
-      <li><a style="font-weight: bold;" href="http://gentoo.org">Gentoo</a>
+      <li><a href="http://gentoo.org">Gentoo</a>
         users can install Shorewall using the command 'emerge
-        shorewall'.<br>
-      </li>
-    </ul>
-    <ul>
-      <li>
-        <p style="margin-bottom: 0in;">A Shorewall-lite package is
-          available for <b>OpenWRT</b> (Open firmware for Linksys®
-          WRT54G, etc.). You can <a href="http://kamikaze.openwrt.org/">download
-
-
-
-
-
-
-
-
-
-
-
-
-
-            it from this site</a>. </p>
-        <!-- Seems Unavailable
-    <LI><P STYLE="margin-bottom: 0in">Marc Zonzon provides an old
-    package for <B>OpenWRT</B> (Open firmware for Linksys&reg; WRT54G).
-    You can <A HREF="http://www.iut-lannion.fr/ZONZON/memos_index.php?part=Network&amp;section=WRTMemo&amp;subsec=shorewall">download
-    it from his site</A>.</P> --> </li>
-      <li>
-        <p style="margin-bottom: 0in;">jMCg provides a package for <b>Arch
-
-
-
-
-
-
-
-
-
-
-
-
-
-            Linux.</b> You can <a
-href="http://aur.archlinux.org/packages.php?do_Details=1&amp;ID=1563&amp;O=0&amp;L=0&amp;C=0&amp;K=shorewall&amp;SB=n&amp;PP=25&amp;do_MyPackages=0">download
-
-
-
-
-
-
-
-
-
-
-
-
-
-            it from the Arch Linux site</a><br>
-        </p>
+        shorewall'.
       </li>
       <li>
-        <p style="margin-bottom: 0in;">If you run <a
-            style="font-weight: bold;"
-            href="http://leaf.sourceforge.net/">LEAF/Bering</a> or one
-          if it's derivatives, you can download a .lrp file from the
-          Leaf site.<br>
-          <br>
-          From the LEAF Bering-uClibc Team: <br>
-          <br>
-        </p>
-        <div style="margin-left: 40px;">We try to provide the latest
+        A Shorewall-lite package is available for
+        <span class="strong">OpenWRT</span> (Open firmware for Linksys®
+        WRT54G, etc.). You can <a href="http://kamikaze.openwrt.org/">download
+            it from this site</a>.
+      </li>
+      <li>
+        jMCg provides a package for <span class="strong">Arch
+        Linux.</span> You can <a
+        href="http://aur.archlinux.org/packages.php?do_Details=1&amp;ID=1563&amp;O=0&amp;L=0&amp;C=0&amp;K=shorewall&amp;SB=n&amp;PP=25&amp;do_MyPackages=0">download
+        it from the Arch Linux site</a>
+      </li>
+      <li>
+        <p>If you run <a href="http://leaf.sourceforge.net/">LEAF/Bering</a>
+        or one if it's derivatives, you can download a .lrp file from the
+        Leaf site.</p>
+
+        <p>From the LEAF Bering-uClibc Team:</p>
+
+        <p>We try to provide the latest
           stable version shortly after release, but we also want to do
           some internal tests before making it available. So we may be
           behind sometimes. But better be sure that the new version is
-          running on LEAF, than being too fast...<br>
-          <br>
-          I know it's not obvious for newbies where to find the lrp on
-          our pages.<br>
-          <br>
-          Shorewall packages are on the packages page:<br>
-          <br>
-          <a
-href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;PAGE_user_op=view_page&amp;PAGE_id=3&amp;MMN_position=3:3"></a><a
-href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;PAGE_user_op=view_page&amp;PAGE_id=13&amp;MMN_position=33:33"><span
-              style="text-decoration: underline;">http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;PAGE_user_op=view_page&amp;PAGE_id=13&amp;MMN_position=33:33</span></a><br>
-          <br>
-          They are also available from the Git repository:<br>
-          <br>
-          <a
-href="http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary"><span
-              style="text-decoration: underline;">http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary<br>
-              <br>
-            </span></a></div>
+          running on LEAF, than being too fast...</p>
+
+          <p>I know it's not obvious for newbies where to find the lrp on
+          our pages.</p>
+
+          <p>Shorewall packages are on the packages page:</p>>
+
+          <p><a
+href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;PAGE_user_op=view_page&amp;PAGE_id=13&amp;MMN_position=33:33">http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;PAGE_user_op=view_page&amp;PAGE_id=13&amp;MMN_position=33:33</a></p>
+
+          <p>They are also available from the Git repository:</p>
+
+          <p><a
+            href="http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary">
+            http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary
+          </a>
       </li>
-      <li>Shorewall packages for <a target="_top"
-          href="http://www.slackware.com/"><span style="font-weight:
-            bold;">Slackware</span></a> are available at <a
-          target="_top"
-          href="http://slackbuilds.org/result/?search=shorewall&amp;sv=">http://slackbuilds.org/result/?search=shorewall&amp;sv=</a>.<br>
-      </li>
-      <li>
-        <p>, download the appropriate tarballs (.tgz or tar.bz2) from
-          one of the standard download sites below.<br>
-        </p>
+      <li>Shorewall packages for <a 
+          href="http://www.slackware.com/">Slackware</a> are available at <a
+          href="http://slackbuilds.org/result/?search=shorewall&amp;sv=">http://slackbuilds.org/result/?search=shorewall&amp;sv=</a>.
       </li>
     </ul>
     <p>You will probably also want to download the HTML version of the
       documentation for easy reference.</p>
-    <h2><a name="Sites"></a><b>Standard Download Sites</b></h2>
-    <p style="margin-left: 0.42in;">Use the sites below to download the
-      <b>tarball</b>, the <b>documentation</b> and the <b>standard RPM</b>
-      for (<b>SUSE</b>, <b>Power PPC</b>, <b>Trustix</b> and <b>TurboLinux</b>).<br>
-      <br>
-      Packages are GPG signed, please <b>verify the integrity of the
-        files</b> using our public key <a
-        href="https://lists.shorewall.net/shorewall.gpg.key">https://lists.shorewall.net/shorewall.gpg.key</a>
-    </p>
-    <dl>
-      <dd>Note that each of the tarballs are available in both <span
-          style="font-weight: bold;">tgz</span> and <span
-          style="font-weight: bold;">tar.bz2</span> compression format.</dd>
-      <dd><br>
-        <table border="0" cellpadding="2" cellspacing="0">
-          <tbody>
-            <tr>
-              <td>
-                <p><b>SERVER LOCATION</b></p>
-              </td>
-              <td>
-                <p><b>DOMAIN</b></p>
-              </td>
-              <td>
-                <p><b>HTTP</b></p>
-              </td>
-              <td>
-                <p><b>FTP</b></p>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p>Seattle, Washington, USA<br>
-                </p>
-              </td>
-              <td>
-                <p>Shorewall.net</p>
-              </td>
-              <td>
-                <p><a href="http://www.shorewall.net/pub/shorewall/">Browse</a></p>
-              </td>
-              <td>
-                <p><a href="ftp://ftp.shorewall.net/pub/shorewall/"
-                    target="_blank">Browse</a></p>
-              </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Baltimore, Maryland, USA<br>
-              </td>
-              <td style="vertical-align: top;">Shorewall.net<br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="http://baltimore.shorewall.net/pub/">Browse</a><br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="ftp://baltimore.shorewall.net/mirrors/shorewall.net/">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td valign="top">Bratislava, Slovakia<br>
-              </td>
-              <td valign="top">Shorewall.net<br>
-              </td>
-              <td valign="top"><a target="_top"
-                  href="http://slovakia.shorewall.net/pub/shorewall">Browse</a><br>
-              </td>
-              <td valign="top"><a target="_top"
-                  href="ftp://slovakia.shorewall.net/mirror/shorewall">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Espoo, Finland<br>
-              </td>
-              <td style="vertical-align: top;">Shorewall.fi<br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="http://www.shorewall.fi/pub/shorewall">Browse</a><br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="ftp://ftp.shorewall.fi/pub/shorewall/">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p>Frankfurt/Main, Germany</p>
-              </td>
-              <td>
-                <p>Shorewall.de</p>
-              </td>
-              <td>
-                <p><a href="http://www.shorewall.de/pub/shorewall/">Browse</a></p>
-              </td>
-              <td>
-                <p>N/A</p>
-              </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Moscow, Russia<br>
-              </td>
-              <td style="vertical-align: top;">Shorewall.ru<br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="http://shorewall.ru/pub/shorewall/">Browse</a><br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="ftp://shorewall.ru/pub/shorewall/">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td valign="top">Norway<br>
-              </td>
-              <td valign="top">Shorewall.no<br>
-              </td>
-              <td valign="top"><a
-                  href="http://www.shorewall.no/pub/shorewall">Browse</a><br>
-              </td>
-              <td valign="top"><a
-                  href="ftp://ftp.shorewall.no/pub/shorewall/">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p>Shoreline, Wa, USA</p>
-              </td>
-              <td>
-                <p>Shorewall.net</p>
-              </td>
-              <td>
-                <p><a href="http://www1.shorewall.net/pub/shorewall/">Browse</a></p>
-              </td>
-              <td>
-                <p><a href="ftp://ftp1.shorewall.net/pub/shorewall"
-                    target="_top">Browse</a></p>
-              </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Paris, France<br>
-              </td>
-              <td style="vertical-align: top;">Shorewall.net<br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="http://france.shorewall.net/pub/">Browse</a><br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="ftp://france.shorewall.net/mirrors/shorewall.net">Browse</a><br>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <p>Australia<br>
-                </p>
-              </td>
-              <td>
-                <p>Shorewall.com.au</p>
-              </td>
-              <td>
-                <p><a href="http://www.shorewall.com.au/" target="_top">Browse</a></p>
-              </td>
-              <td>
-                <p>N/A</p>
-              </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Montreal, Quebec, Canada<br>
-              </td>
-              <td style="vertical-align: top;">Shorewall.net<br>
-              </td>
-              <td style="vertical-align: top;"><a target="_top"
-                  href="http://canada.shorewall.net/pub/shorewall/">Browse<br>
-                </a> </td>
-              <td style="vertical-align: top;"><a target="_top"
-                  href="http://canada.shorewall.net/pub/shorewall/">Browse</a><a
-                  target="_top"
-                  href="http://canada.shorewall.net/pub/shorewall/"><br>
-                </a> </td>
-            </tr>
-            <tr>
-              <td style="vertical-align: top;">Chicago, Illinois, USA
-                (Incomplete)<br>
-              </td>
-              <td style="vertical-align: top;">Sourceforge.net<br>
-              </td>
-              <td style="vertical-align: top;"><a
-                  href="http://sourceforge.net/project/showfiles.php?group_id=22587">Browse</a></td>
-              <td style="vertical-align: top;">N/A</td>
-            </tr>
-          </tbody>
-        </table>
-      </dd>
-    </dl>
-    <h2><a name="Updates"></a>Finding Updates that Correct Known
-      Problems</h2>
+
+    <h2><a name="Sites"></a>Standard Download Sites</h2>
+
+    <p>Use the sites below to download the <span class="strong">tarball</span>,
+      the <span class="strong">documentation</span> and the
+      <span class="strong">standard RPM</span> for
+      (<span class="strong">SUSE</span>, <span class="strong">Power PPC</span>,
+      <span class="strong">Trustix</span> and
+      <span class="strong">TurboLinux</span>).</p>
+
+      <p>Packages are GPG signed, please <span class="strong">verify the
+        integrity of the files</span> using our public key <a
+        href="https://lists.shorewall.net/shorewall.gpg.key">https://lists.shorewall.net/shorewall.gpg.key</a></p>
+
+      <p>Note that each of the tarballs are available in both <span
+          class="strong">tgz</span> and <span
+          class="strong">tar.bz2</span> compression format.</p>
+
+      <table>
+        <tr>
+          <th>SERVER LOCATION</th>
+          <th>DOMAIN</th>
+          <th>HTTP</th>
+          <th>FTP</th>
+        </tr>
+        <tr>
+          <td>Seattle, Washington, USA</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://www.shorewall.net/pub/shorewall/">Browse</a></td>
+          <td><a href="ftp://ftp.shorewall.net/pub/shorewall/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Baltimore, Maryland, USA</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://baltimore.shorewall.net/pub/">Browse</a></td>
+          <td><a href="ftp://baltimore.shorewall.net/mirrors/shorewall.net/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Bratislava, Slovakia</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://slovakia.shorewall.net/pub/shorewall">Browse</a></td>
+          <td><a href="ftp://slovakia.shorewall.net/mirror/shorewall">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Espoo, Finland</td>
+          <td>Shorewall.fi</td>
+          <td><a href="http://www.shorewall.fi/pub/shorewall">Browse</a></td>
+          <td><a href="ftp://ftp.shorewall.fi/pub/shorewall/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Frankfurt/Main, Germany</td>
+          <td>Shorewall.de</td>
+          <td><a href="http://www.shorewall.de/pub/shorewall/">Browse</a></td>
+          <td>N/A</td>
+        </tr>
+        <tr>
+          <td>Moscow, Russia</td>
+          <td>Shorewall.ru</td>
+          <td><a href="http://shorewall.ru/pub/shorewall/">Browse</a></td>
+          <td><a href="ftp://shorewall.ru/pub/shorewall/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Norway</td>
+          <td>Shorewall.no</td>
+          <td><a href="http://www.shorewall.no/pub/shorewall">Browse</a></td>
+          <td><a href="ftp://ftp.shorewall.no/pub/shorewall/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Shoreline, Wa, USA</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://www1.shorewall.net/pub/shorewall/">Browse</a></td>
+          <td><a href="ftp://ftp1.shorewall.net/pub/shorewall">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Paris, France</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://france.shorewall.net/pub/">Browse</a></td>
+          <td><a href="ftp://france.shorewall.net/mirrors/shorewall.net">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Australia</td>
+          <td>Shorewall.com.au</td>
+          <td><a href="http://www.shorewall.com.au/">Browse</a></td>
+          <td>N/A</td>
+        </tr>
+        <tr>
+          <td>Montreal, Quebec, Canada</td>
+          <td>Shorewall.net</td>
+          <td><a href="http://canada.shorewall.net/pub/shorewall/">Browse</a></td>
+          <td><a href="ftp://canada.shorewall.net/pub/shorewall/">Browse</a></td>
+        </tr>
+        <tr>
+          <td>Chicago, Illinois, USA (Incomplete)</td>
+          <td>Sourceforge.net</td>
+          <td><a href="http://sourceforge.net/project/showfiles.php?group_id=22587">Browse</a></td>
+          <td>N/A</td>
+        </tr>
+      </table>
+
+    <h2><a name="Updates"></a>Finding Updates that Correct Known Problems</h2>
+
     <p>Beginning with Shorewall 4.0.6, updated packages that include
       fixes to known problems are made available.</p>
+
     <p>Example:</p>
-    <blockquote>
-      <pre>ftp&gt; cd pub/shorewall/4.0/shorewall-4.0.6<br>250 OK. Current directory is /pub/shorewall/4.0/shorewall-4.0.6<br>ftp&gt; ls<br>200 PORT command successful<br>150 Connecting to port 36018<br>drwxr-sr-x    4 1006     8            4096 Dec  1 08:16 .<br>drwxr-sr-x    9 1006     8            4096 Nov 23 08:22 ..<br>-rw-r--r--    1 1006     8             194 Nov 24 07:38 4.0.6-2.md5sums<br>-rw-r--r--    1 1006     8             218 Nov 24 07:38 4.0.6-2.sha1sums<br>-rw-r--r--    1 1006     8             841 Nov 26 13:26 4.0.6.md5sums<br>-rw-r--r--    1 1006     8             945 Nov 26 13:26 4.0.6.sha1sums<br>-rw-r--r--    1 1006     8             322 Nov 26 08:35 README.txt<br>drwxr-xr-x    4 1006     8            4096 Nov 23 08:21 <strong>base</strong><br>-rw-r--r--    1 1006     8            1570 Dec  1 08:16 <span style="font-weight: bold;">known_problems.txt</span><br>-rw-r--r--    1 1006     8          148363 Nov 23 08:22 patch-4.0.6<br>-rw-r--r--    1 1006     8            4238 Nov 24 16:49 <span style="font-weight: bold;">patch-perl-4.0.6.1</span><br>-rw-r--r--    1 1006     8            5249 Nov 29 07:38 <strong>patch-perl-4.0.6.2</strong><br>...<br><br>-rw-r--r--    1 1006     8          102295 Nov 24 07:38 shorewall-perl-4.0.6<strong>-2</strong>.noarch.rpm   &lt;=========<br>-rw-r--r--    1 1006     8           99884 Nov 24 07:38 shorewall-perl-4.0.6<strong>.2</strong>.tar.bz2      &lt;=========  <br>-rw-r--r--    1 1006     8             300 Nov 24 07:38 shorewall-perl-4.0.6<strong>.2</strong>.tar.bz2.asc  &lt;=========<br>-rw-r--r--    1 1006     8          124814 Nov 24 07:38 shorewall-perl-4.0.6<strong>.2</strong>.tgz          &lt;=========<br>-rw-r--r--    1 1006     8             300 Nov 24 07:38 shorewall-perl-4.0.6<strong>.2</strong>.tgz.asc      &lt;=========<br>-rw-r--r--    1 1006     8           59124 Nov 23 08:22 shorewall-shell-4.0.6-0base.noarch.rpm<br>-rw-r--r--    1 1006     8           76500 Nov 23 08:22 shorewall-shell-4.0.6.tar.bz2<br>-rw-r--r--    1 1006     8             300 Nov 23 08:22 shorewall-shell-4.0.6.tar.bz2.asc<br>-rw-r--r--    1 1006     8           95193 Nov 23 08:22 shorewall-shell-4.0.6.tgz<br>-rw-r--r--    1 1006     8             300 Nov 23 08:22 shorewall-shell-4.0.6.tgz.asc<br>drwxr-sr-x    2 1006     8            4096 Nov 26 08:33 <strong>superseded</strong><br>226-Options: -a -l <br>226 41 matches total<br>ftp</pre>
-    </blockquote>
-    <blockquote>
+
+    <p><pre>ftp&gt; cd pub/shorewall/4.0/shorewall-4.0.6
+250 OK. Current directory is /pub/shorewall/4.0/shorewall-4.0.6
+ftp&gt; ls
+200 PORT command successful
+150 Connecting to port 36018
+drwxr-sr-x    4 1006     8            4096 Dec  1 08:16 .
+drwxr-sr-x    9 1006     8            4096 Nov 23 08:22 ..
+-rw-r--r--    1 1006     8             194 Nov 24 07:38 4.0.6-2.md5sums
+-rw-r--r--    1 1006     8             218 Nov 24 07:38 4.0.6-2.sha1sums
+-rw-r--r--    1 1006     8             841 Nov 26 13:26 4.0.6.md5sums
+-rw-r--r--    1 1006     8             945 Nov 26 13:26 4.0.6.sha1sums
+-rw-r--r--    1 1006     8             322 Nov 26 08:35 README.txt
+drwxr-xr-x    4 1006     8            4096 Nov 23 08:21 <span class="strong">base</span>
+-rw-r--r--    1 1006     8            1570 Dec  1 08:16 <span class="strong">known_problems.txt</span>
+-rw-r--r--    1 1006     8          148363 Nov 23 08:22 patch-4.0.6
+-rw-r--r--    1 1006     8            4238 Nov 24 16:49 <span class="strong">patch-perl-4.0.6.1</span>
+-rw-r--r--    1 1006     8            5249 Nov 29 07:38 <span class="strong">patch-perl-4.0.6.2</span>
+...
+
+-rw-r--r--    1 1006     8          102295 Nov 24 07:38 shorewall-perl-4.0.6<span class="strong">-2</span>.noarch.rpm   &lt;=========
+-rw-r--r--    1 1006     8           99884 Nov 24 07:38 shorewall-perl-4.0.6<span class="strong">.2</span>.tar.bz2      &lt;=========  
+-rw-r--r--    1 1006     8             300 Nov 24 07:38 shorewall-perl-4.0.6<span class="strong">.2</span>.tar.bz2.asc  &lt;=========
+-rw-r--r--    1 1006     8          124814 Nov 24 07:38 shorewall-perl-4.0.6<span class="strong">.2</span>.tgz          &lt;=========
+-rw-r--r--    1 1006     8             300 Nov 24 07:38 shorewall-perl-4.0.6<span class="strong">.2</span>.tgz.asc      &lt;=========
+-rw-r--r--    1 1006     8           59124 Nov 23 08:22 shorewall-shell-4.0.6-0base.noarch.rpm
+-rw-r--r--    1 1006     8           76500 Nov 23 08:22 shorewall-shell-4.0.6.tar.bz2
+-rw-r--r--    1 1006     8             300 Nov 23 08:22 shorewall-shell-4.0.6.tar.bz2.asc
+-rw-r--r--    1 1006     8           95193 Nov 23 08:22 shorewall-shell-4.0.6.tgz
+-rw-r--r--    1 1006     8             300 Nov 23 08:22 shorewall-shell-4.0.6.tgz.asc
+drwxr-sr-x    2 1006     8            4096 Nov 26 08:33 <span class="strong">superseded</span>
+226-Options: -a -l 
+226 41 matches total
+ftp</pre></p>
+
       <p>The lines flagged with &lt;====== show that the Shorewall-perl
         package has been updated to include two bug fixes (note the "-2"
         and ".2" in the file names). The base tarballs for the release
-        are found in the <strong>base</strong> directory. The unified
-        diff files <strong>patch-4.0.6.*</strong> may be applied
+        are found in the <span class="strong">base</span> directory. The unified
+        diff files <span class="strong">patch-4.0.6.*</span> may be applied
         sequentially to the base (4.0.6) Shorewall-perl release (from
-        the <span style="font-weight: bold;">base</span> directory) to
+        the <span class="strong">base</span> directory) to
         produce 4.0.6.2. The patch- files are for use by distribution
-        maintainers and should be ignored by end users.<br>
-      </p>
+        maintainers and should be ignored by end users.</p>
+
       <p>The obsoleted 4.0.6 Shorewall-perl packages may be found in the
-        <strong>superseded</strong> directory. The <strong>known_problems.txt</strong>
+        <span class="strong">superseded</span> directory. The
+        <span class="strong">known_problems.txt</span>
         file indicates which problems are fixed in each updated package.</p>
-    </blockquote>
-    <p> </p>
-    <hr style="width: 100%; height: 2px;">Copyright ©&nbsp; 2001-2012
-    Thomas M. Eastep
-    <p>Permission is granted to copy, distribute and/or modify this
-      document under the terms of the GNU Free Documentation License,
-      Version 1.2 or any later version published by the Free Software
-      Foundation; with no Invariant Sections, with no Front-Cover, and
-      with no Back-Cover Texts. A copy of the license is included in the
-      section entitled “<a href="GnuCopyright.htm" target="_self">GNU
-        Free Documentation License</a>”.</p>
+
+    <!--#include virtual="div_content_close.inc" -->
+    <!--#include virtual="footer.inc" -->
+    <!--#include virtual="div_main_close.inc" -->
+    <!--#include virtual="sidebar_right.inc" -->
   </body>
 </html>
