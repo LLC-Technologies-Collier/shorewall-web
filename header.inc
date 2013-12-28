@@ -15,7 +15,7 @@
   </div>
   <div id="logo">
   <p>
-    <img src="/images/gareth-davies-logo3.png" style="height:90px;width:430px;" alt="(Shorewall Logo)" />
+    <img src="/images/gareth-davies-logo3.png" style="height:135px;width:645px;" alt="(Shorewall Logo)" />
     <!--
       Logo colors:
       8b8b8b - "iptables made easy"
