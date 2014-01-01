@@ -16,7 +16,7 @@
   <h4><a href="http://wiki.shorewall.net/">Trac Wiki</a></h4>
   <h4><a href="/useful_links.html">Other Links</a></h4>
   <hr />
-  <a href="/copyright.htm">Copyright©&nbsp;2001-2013
+  <a href="/copyright.htm">Copyright©&nbsp;2001-2014
   Thomas&nbsp;M.&nbsp;Eastep</a>
 </div>
 
