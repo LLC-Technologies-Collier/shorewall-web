@@ -1,8 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link title="style" rel="stylesheet" href="html.css" type="text/css" />
+    <meta http-equiv="Content-Language" content="en-us" />
     <title>Download</title>
   </head>
   <body>
@@ -18,18 +19,18 @@
 
     <hr />
 
-    <h3><a name="Contents"></a>Contents</h3>
+    <h3><a id="Contents"></a>Contents</h3>
 
     <dl>
-      <dt><a href="#Which">Package Information</a></dt><dd></dd>
-      <dt><a href="#Distros">Distribution-specific Download Sites</a></dt><dd></dd>
-      <dt><a href="#Sites">Standard Download Sites</a></dt><dd></dd>
-      <dt><a href="#Updates">Finding Updates that Correct Known Problems</a></dt><dd></dd>
+      <dt><a href="#Which">Package Information</a></dt>
+      <dt><a href="#Distros">Distribution-specific Download Sites</a></dt>
+      <dt><a href="#Sites">Standard Download Sites</a></dt>
+      <dt><a href="#Updates">Finding Updates that Correct Known Problems</a></dt>
     </dl>
 
     <hr />
     
-    <h2><a name="Which"></a>Package Information</h2>
+    <h2><a id="Which"></a>Package Information</h2>
 
     <p class="strong">Before trying to install, we strongly urge you to read and print a copy of the <a href="shorewall_quickstart_guide.htm">Shorewall QuickStart Guide</a> for the configuration that most closely matches your own.</p>
 
@@ -58,12 +59,11 @@
     <ul>
       <li><span class="strong">Shorewall-core</span> --
         Required to install Shorewall, Shorewall6, Shorewall-lite or
-        Shorewall6-lite.<br>
-        <span class="strong"></span></li>
-      <li><span class="strong">Shorewall </span>-- Together
+        Shorewall6-lite.<br /></li>
+      <li><span class="strong">Shorewall</span> -- Together
         with Shorewall-core, includes everything needed to create an
         IPv4 firewall.</li>
-      <li><span class="strong">Shorewall6 </span>--
+      <li><span class="strong">Shorewall6</span> --
         Requires the Shorewall package and adds the capability to create
         an IPv6 firewall.</li>
       <li><span class="strong">Shorewall-lite</span> -- a
@@ -78,7 +78,7 @@
         going down. Where <a href="http://upstart.ubuntu.com/">Upstart</a>
         is not being used, this package can also be configured to place
         the firewall in a safe state prior to bringing up the network
-        interfaces.<br>
+        interfaces.<br />
       </li>
     </ul>
 
@@ -180,14 +180,14 @@
 
     <p>Here are the <a href="Install.htm">installation instructions</a>.</p>
 
-    <h2><a name="Distros"></a>Distribution-specific Download Sites</h2>
+    <h2><a id="Distros"></a>Distribution-specific Download Sites</h2>
 
     <p>Once you've printed the appropriate QuickStart Guide, download
       the appropriate Packages:</p>
     <ul>
-      <li>If you want to install using a tarball (no compilation
-        required) or if you want a generic RPM,<span style="font-weight:
-          bold;"> </span>then use the <a href="#Sites">Standard Sites</a>.<br>
+      <li><p>If you want to install using a tarball (no compilation
+        required) or if you want a generic RPM, then use the
+        <a href="#Sites">Standard Sites</a>.<br /></p>
       </li>
       <li><p>If you run <a href="http://www.debian.org/"><b>Debian</b></a>
         and would like a .deb package, Shorewall is included in the <a
@@ -208,7 +208,7 @@
         Simon Matter provides RPMs tailored for <span class="strong">Redhat</span> and <span class="strong">Fedora</span>. You can <a href="http://www.invoca.ch/pub/packages/shorewall/">download them from his site</a>.
       </li>
       <li>
-        If you run <a href="http://www.ubuntu.com">Ubuntu</a>,
+        <p>If you run <a href="http://www.ubuntu.com">Ubuntu</a>,
           Benjamin Montgomery maintains a <a
             href="https://launchpad.net/~bmonty/+archive/ppa">repository
             for Hardy Heron and Jaunty Jackalope</a>.</p>
@@ -292,7 +292,7 @@ href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;
           <p><a
             href="http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary">
             http://leaf.git.sourceforge.net/git/gitweb.cgi?p=leaf/packages;a=summary
-          </a>
+          </a></p>
       </li>
       <li>Shorewall packages for <a 
           href="http://www.slackware.com/">Slackware</a> are available at <a
@@ -302,7 +302,7 @@ href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;
     <p>You will probably also want to download the HTML version of the
       documentation for easy reference.</p>
 
-    <h2><a name="Sites"></a>Standard Download Sites</h2>
+    <h2><a id="Sites"></a>Standard Download Sites</h2>
 
     <p>Use the sites below to download the <span class="strong">tarball</span>,
       the <span class="strong">documentation</span> and the
@@ -400,14 +400,14 @@ href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;
         </tr>
       </table>
 
-    <h2><a name="Updates"></a>Finding Updates that Correct Known Problems</h2>
+    <h2><a id="Updates"></a>Finding Updates that Correct Known Problems</h2>
 
     <p>Beginning with Shorewall 4.0.6, updated packages that include
       fixes to known problems are made available.</p>
 
     <p>Example:</p>
 
-    <p><pre>ftp&gt; cd pub/shorewall/4.0/shorewall-4.0.6
+    <pre>ftp&gt; cd pub/shorewall/4.0/shorewall-4.0.6
 250 OK. Current directory is /pub/shorewall/4.0/shorewall-4.0.6
 ftp&gt; ls
 200 PORT command successful
@@ -439,7 +439,7 @@ drwxr-xr-x    4 1006     8            4096 Nov 23 08:21 <span class="strong">bas
 drwxr-sr-x    2 1006     8            4096 Nov 26 08:33 <span class="strong">superseded</span>
 226-Options: -a -l 
 226 41 matches total
-ftp</pre></p>
+ftp</pre>
 
       <p>The lines flagged with &lt;====== show that the Shorewall-perl
         package has been updated to include two bug fixes (note the "-2"

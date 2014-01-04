@@ -1,8 +1,9 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <link title="style" rel="stylesheet" href="html.css" type="text/css" />
+    <meta http-equiv="Content-Language" content="en-us" />
     <title>Shorewall Notices</title>
   </head>
   <body>
@@ -18,20 +19,20 @@
 
     <hr />
 
-    <h3><a name="Contents"></a>Contents</h3>
+    <h3><a id="Contents"></a>Contents</h3>
     <dl>
-    <dt><a href="#4.4">End of Support Life for Shorewall 4.4</a></dt><dd></dd>
-    <dt><a href="#ALLBUG">Nasty Bug in Shorewall 4.4.13-4.4.22</a></dt><dd></dd>
-    <dt><a href="#Endof4.0">End of Support Life for Shorewall 4.0 and 4.2</a></dt><dd></dd>
-    <dt><a href="#Blacklisting">Blacklisting Broken in Shorewall 4.4.13</a></dt><dd></dd>
-    <dt><a href="#Shell-EOL">Attention Shorwall-shell Users</a></dt><dd></dd>
-    <dt><a href="#Notice1">Attention Users of BRIDGING=Yes</a></dt><dd></dd>
-    <dt><a href="#Kernel2.4">Attention Kernel 2.4 Users</a></dt><dd></dd>
+    <dt><a href="#Shorewall4.4">End of Support Life for Shorewall 4.4</a></dt>
+    <dt><a href="#ALLBUG">Nasty Bug in Shorewall 4.4.13-4.4.22</a></dt>
+    <dt><a href="#Endof4.0">End of Support Life for Shorewall 4.0 and 4.2</a></dt>
+    <dt><a href="#Blacklisting">Blacklisting Broken in Shorewall 4.4.13</a></dt>
+    <dt><a href="#Shell-EOL">Attention Shorwall-shell Users</a></dt>
+    <dt><a href="#Notice1">Attention Users of BRIDGING=Yes</a></dt>
+    <dt><a href="#Kernel2.4">Attention Kernel 2.4 Users</a></dt>
     </dl>
 
     <hr />
 
-    <h2><a name="4.4"></a>End of Support Life for Shorewall 4.4</h2>
+    <h2><a id="Shorewall4.4"></a>End of Support Life for Shorewall 4.4</h2>
 
     <p>With the release of Debian Wheezy, support for Shorewall 4.4 has
       ended. Users are encouraged to upgrade to Shorewall 4.5 at the
@@ -39,7 +40,7 @@
 
     <hr />
 
-    <h2><a name="ALLBUG"></a>Nasty Bug in Shorewall 4.4.13-4.4.22</h2>
+    <h2><a id="ALLBUG"></a>Nasty Bug in Shorewall 4.4.13-4.4.22</h2>
 
     <p>A bug in recent versions of Shorewall can result in rules that are
     wider in scope than intended.</p>
@@ -58,7 +59,7 @@
 
     <hr />
 
-    <h2><a name="Endof4.0"></a>End of Support Life for Shorewall 4.0 and 4.2</h2>
+    <h2><a id="Endof4.0"></a>End of Support Life for Shorewall 4.0 and 4.2</h2>
 
     <p>With the release of Debian Squeeze, support for Shorewall 4.0 and
     Shorewall 4.2 has ended. Users are encouraged to upgrade to
@@ -66,7 +67,7 @@
 
     <hr />
 
-    <h2><a name="Blacklisting"></a>Blacklisting Broken in Shorewall 4.4.13</h2>
+    <h2><a id="Blacklisting"></a>Blacklisting Broken in Shorewall 4.4.13</h2>
 
     <p>Prior to Shorewall 4.4.13, blacklisting was associated with an
     interface or host group by using the 'blacklist' option in
@@ -90,7 +91,7 @@
 
     <hr />
 
-    <h2><a name="Shell-EOL"></a>End-of-life for Shorewall-shell in Shorewall 4.4</h2>
+    <h2><a id="Shell-EOL"></a>End-of-life for Shorewall-shell in Shorewall 4.4</h2>
 
     <p>Shorewall 4.4, released in August 2009, does not include
     Shorewall-shell. Because Shorewall 4.0 is included in Debian Lenny,
@@ -116,7 +117,7 @@
 
     <hr />
 
-    <h2><a name="Perl"></a>Attention Shorewall-perl 4.2 Users</h2>
+    <h2><a id="Perl"></a>Attention Shorewall-perl 4.2 Users</h2>
 
     <h3>Shorewall-perl 4.2.6 and Earlier</h3>
 
@@ -148,7 +149,7 @@
         <p><a href="ftp://ftp.shorewall.net/pub/shorewall/4.2/forward.patch">ftp://ftp.shorewall.net/pub/shorewall/4.2/forward.patch</a></p>
         <p>To apply the patch, execute this command:</p>
 
-        <p><pre>patch /usr/share/shorewall-perl/Shorewall/Rules.pm &lt; forward.patch</pre></p>
+        <pre>patch /usr/share/shorewall-perl/Shorewall/Rules.pm &lt; forward.patch</pre>
 
         <p>The patch may apply with fuzz and/or an offset, depending on your particular version.</p>
       </li>
@@ -156,7 +157,7 @@
 
     <hr />
 
-    <h2><a name="Notice1"></a>Attention Users of BRIDGING=Yes</h2>
+    <h2><a id="Notice1"></a>Attention Users of BRIDGING=Yes</h2>
 
     <p>In Linux Kernel version 2.6.20, the Netfilter team changed
       Physdev Match so that it is no longer capable of supporting
@@ -178,7 +179,7 @@
 
     <hr />
 
-    <h2><a name="Kernel2.4"></a>Attention Users of Kernel 2.4</h2>
+    <h2><a id="Kernel2.4"></a>Attention Users of Kernel 2.4</h2>
 
     <p>The Shorewall developers do not test Shorewall running on Kernel 2.4
     and we make no representation about the functionality of Shorewall

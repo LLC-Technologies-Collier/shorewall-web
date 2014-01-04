@@ -1,13 +1,15 @@
 <div id="header">
   <div id="search-form">
     <form method="get"
-          action="http://www.google.com/search"> <input
-          name="ie" value="UTF-8" type="hidden"> <input
-          name="oe" value="UTF-8" type="hidden"> <input
+          action="http://www.google.com/search">
+          <p style="padding: 0; margin: 0;"> <input
+          name="ie" value="UTF-8" type="hidden" /> <input
+          name="oe" value="UTF-8" type="hidden" /> <input
           name="as_sitesearch" value="www.shorewall.net"
-          type="hidden">
-    <input id="search-text" name="q" size="25" maxlength="255" value="" type="text">
-    <input id="submit-button" name="btnG" value="Site Search" type="submit">
+          type="hidden" />
+    <input id="search-text" name="q" size="25" maxlength="255" value="" type="text" />
+    <input id="submit-button" name="btnG" value="Site Search" type="submit" />
+    </p>
     </form>
   </div>
   <div id="ml-search">
