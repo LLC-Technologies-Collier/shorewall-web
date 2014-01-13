@@ -54,7 +54,7 @@
   <a href="/shorewall_logging.html">- Logging</a>
   <a href="/Macros.html">- Macros</a>
   <a href="/MAC_Validation.html">- MAC Verification</a>
-  - Manpages (<a href="/Manpages.html" style="display: inline;">IPv4</a>) (<a href="Manpages6.html" style="display: inline;">IPv6</a>)
+  - Manpages (<a href="/Manpages.html" style="display: inline;">IPv4</a>) (<a href="/Manpages6.html" style="display: inline;">IPv6</a>)
   <a href="/ManualChains.html">- Manual Chains</a>
   <a href="/two-interface.htm#SNAT">- Masquerading</a>
   <a href="/MultiISP.html">- Multiple Internet Connections from a Single Firewall</a>
