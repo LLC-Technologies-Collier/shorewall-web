@@ -108,6 +108,9 @@ div#sidebar:hover {
 }
 div#sidebar a {
   text-align: center;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius:6px;
 }
 /* menu styles */
 /* main panel styles */
@@ -162,7 +165,10 @@ div#doc:hover {
   background-position: 0px 0px;
 }
 div#doc a {
-  padding: 0;
+  padding: 0 5px 0 5px;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius:6px;
 }
 div#doc p.go-top, div#doc p.go-top a, div#doc p.go-top a:hover {
   opacity: 0.75;
