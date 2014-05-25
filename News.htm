@@ -7,7 +7,6 @@
     <meta http-equiv="Content-Language" content="en-us" />
     <title>Shorewall News</title>
   </head>
-  <body>
     <!--#include virtual="header.inc" -->
     <!--#include virtual="sidebar_left.inc" -->
     <!--#include virtual="div_main_open.inc" -->
@@ -19,6 +18,136 @@
     <p><!--#flastmod file="News.htm" --></p>
 
     <hr />
+
+    <h5>2014-05-15 Shorewall 4.6.0</h5>
+    <pre>----------------------------------------------------------------------------
+  I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+This release includes all defect repair from releases up through
+4.5.21.9.
+
+1)  The tarball installers, now install .service files with mode 644
+    rather than mode 600.
+
+----------------------------------------------------------------------------
+           I I.  K N O W N   P R O B L E M S   R E M A I N I N G
+----------------------------------------------------------------------------
+
+1)  On systems running Upstart, shorewall-init cannot reliably secure
+    the firewall before interfaces are brought up.
+
+----------------------------------------------------------------------------
+      I I I.  N E W   F E A T U R E S   I N   T H I S  R E L E A S E
+----------------------------------------------------------------------------
+
+1)  SECTION entries in the accounting and rules files now allow
+    "SECTION" to be immediately preceded by "?" (e.g., ?SECTION). The
+    new form is preferred and if any SECTION entries do not have the
+    question mark, a warning is issued (see Migration Issues below).
+
+2)  The default setting for ZONE2ZONE has been changed from '2' to '-'
+    for increased readability when zone names contain '2'.
+
+3)  The 'tcrules' file has been superceded by the 'mangle'
+    file. Existing 'tcrules' files will still be processed, with the
+    restriction that TPROXY is no longer supported in FORMAT 1.
+
+    You can convert your tcrules file into the equivalent mangle file
+    using the command:
+
+       shorewall update -t
+
+    See shorewall(8) and shorewall6(8) for important restrictions of
+    the -t option.
+
+4)  Prior to now, the ability to specify raw iptables matches has been
+    tied to the INLINE action. Beginning with this release, the two can
+    be separated by specifying INLINE_MATCHES=Yes.
+
+    When INLINE_MATCHES=Yes, then inline matches may be specified after
+    a semicolon in the following files:
+
+      action files
+      macros
+      rules
+      mangle
+      masq
+
+    Note that semicolons are not allowed in any other files. If you
+    want to use the alternative input format in those files, then you
+    must inclosed the specifications in curly brackets ({...}). The -i
+    option of the 'check' command will warn you of lines that need to
+    be changed from using ";" to using "{...}".
+
+5)  The 'conntrack', 'raw', 'mangle' and 'rules' files now support an IPTABLES
+    (IP6TABLES) action. This action is similar to INLINE in that it
+    allows arbitrary ip[6]tables matches to be specified after a
+    semicolon (even when INLINE_MATCHES=No). It differs in that the
+    parameter passed is an iptables target with target options.
+
+    Example (rules file):
+
+       #ACTION				SOURCE	DEST	PROTO
+       IPTABLES(TARPIT --honeypot)	net	pot
+
+    If the particular target that you wish to use is unknown to
+    Shorewall, you will get this error message:
+
+       ERROR: Unknown TARGET (<target>)
+
+    You can eliminate that error by adding your target as a builtin
+    action in /etc/shorewall[6]/actions.
+
+    As part if this change, the /etc/shorewall[6]/actions file options
+    have been extended to allow you to specify the Netfilter table(s)
+    where the target is accepted. When 'builtin' is specified, you can
+    also include the following options:
+
+    	 filter
+	 nat
+	 mangle
+	 raw
+
+    If no table is given, 'filter' is assumed for backward
+    compatibility.
+
+6)  The 'tcpflags' option is now set by default. To disable the option,
+    specify 'tcpflags=0' in the OPTIONS column of the interface file.
+
+7)  You may now use ipset names (preceded by '+') in PORT columns,
+    allowing you to take advantage of bitmap:port ipsets.
+
+8)  The counter extensions to ipset matches have been
+    implemented. See shorewall[6]-ipsets for details.
+
+9)  DROP is now a valid action in the stoppedrules files. DROP occurs
+    in the raw table PREROUTING chain which avoids conntrack entry
+    creation.
+
+10) A new BASIC_FILTERS option is now supported. When set to 'Yes',
+    this option causes the compiler to generate basic TC filters from
+    tcfilters entries rather than u32 filters.
+
+    Basic filters are more straight-forward than u32 filters and, in
+    later iptables/kernel versions, basic filters support ipset
+    matches.  Please note that Shorewall cannot reliably detect whether
+    your iptables/kernel support ipset matches, so an error-free
+    compilation does not guarantee that the firewall will start
+    successfully when ipset names are specified in tcfilters entries.
+
+11) The update command now supports an -A option. This is intended to
+    perform all available updates to the configuration and is currently
+    equivalent to '-b -D -t'.
+
+12) Beginning with this release, FORMAT-1 actions and macros are 
+    deprecated and a warning will be issued for each FORMAT-1 action
+    or macro found. See the Migration Issues for further information.
+
+13) To facilitate creation of ipsets with characteristics different
+    from what Shorewall generates, the 'init' user exit is now executed
+    before Shorewall creates ipsets that don't exist.</pre>
+
 
     <h5>2013-08-26 Shorewall 4.5.21</h5>
     <pre>----------------------------------------------------------------------------

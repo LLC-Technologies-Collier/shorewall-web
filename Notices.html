@@ -21,8 +21,9 @@
 
     <h3><a id="Contents"></a>Contents</h3>
     <dl>
-    <dt><a href="#GPLv3">Shorewall is now GPLv2+</a></dt>
+    <dt><a href="#Ubuntu14.04">Issue with Ubuntu 14.04 LTS</a></dt>
     <dt><a href="#Shorewall4.4">End of Support Life for Shorewall 4.4</a></dt>
+    <dt><a href="#ALLBUG">Nasty Bug in Shorewall 4.4.13-4.4.22</a></dt>
     <dt><a href="#ALLBUG">Nasty Bug in Shorewall 4.4.13-4.4.22</a></dt>
     <dt><a href="#Endof4.0">End of Support Life for Shorewall 4.0 and 4.2</a></dt>
     <dt><a href="#Blacklisting">Blacklisting Broken in Shorewall 4.4.13</a></dt>
@@ -33,16 +34,26 @@
 
     <hr />
 
-    <h2><a id="GPLv3"></a>Shorewall is now GPLv2+</h2>
+    <h2><a id="Ubuntu14.04"></a>Issue with Ubuntu 14.04 LTS</h2>
+    <p>We have had a number of reports of system crashes when starting
+      Shorewall after upgrading to Ubuntu 14.04 LTS. The problem is
+      with the xtables-addons-dkms - removing that package eliminates
+      the problem.
+    </p>
 
+    <hr />
+
+    <h2><a id="GPLv3"></a>Shorewall is now GPLv2+</h2>
     <p>All future releases of Shorewall will be licensed under GPLv2 or
     (at your option) any later version
     </p>
 
+    <hr />
+    
     <h2><a id="Shorewall4.4"></a>End of Support Life for Shorewall 4.4</h2>
 
     <p>With the release of Debian Wheezy, support for Shorewall 4.4 has
-      ended. Users are encouraged to upgrade to Shorewall 4.5 at the
+      ended. Users are encouraged to upgrade to Shorewall 4.5 or 4.6 at the
       earliest opportunity.</p>
 
     <hr />
