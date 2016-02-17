@@ -9,9 +9,10 @@
   <a href="/GettingStarted.html">- Beginner Documentation</a>
   <a href="/troubleshoot.htm">- Troubleshooting</a>
   <hr />
+  <h4><a href="/4.6/Documentation_Index.html">Shorewall 4.4/4.6 Documentation</a></h4>
   <h4><a href="/4.2/Documentation_Index.html">Shorewall 4.0/4.2 Documentation</a></h4>
   <hr />
-  <h4><a href="/Documentation_Index.html#Index">Current HOWTOs and Other Articles</a></h4>
+  <h4><a href="/Documentation_Index.html#Index">Shorewall 5.0 HOWTOs and Other Articles</a></h4>
   <a href="/6to4.htm">- 6to4 and 6in4 Tunnels</a>
   <a href="/Accounting.html">- Accounting</a>
   <a href="/Actions.html">- Actions</a>
