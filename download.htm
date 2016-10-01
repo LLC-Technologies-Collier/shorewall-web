@@ -186,7 +186,7 @@
       the appropriate Packages:</p>
     <ul>
       <li><p>If you want to install using a tarball (no compilation
-        required) or if you want a generic RPM, then use the
+        required) then use the
         <a href="#Sites">Standard Sites</a>.<br /></p>
       </li>
       <li><p>If you run <a href="http://www.debian.org/"><b>Debian</b></a>
@@ -207,54 +207,7 @@
       <li>
         Simon Matter provides RPMs tailored for <span class="strong">Redhat</span> and <span class="strong">Fedora</span>. You can <a href="http://www.invoca.ch/pub/packages/shorewall/">download them from his site</a>.
       </li>
-      <li>
-        If you run <a href="http://www.opensuse.org/">OpenSuSE</a>
-        starting with the <a
-            href="http://software.opensuse.org/121/en">12.1 version of
-            openSUSE</a> shorewall is included in the distro. For the
-          up to date RPMs of shorewall the following repositories are
-          available:
-
-          <ul>
-            <li><a
-              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_11.4</a>
-            </li>
-            <li><a
-              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_12.1</a>
-            </li>
-            <li> <a
-              href="http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory">http://download.opensuse.org/repositories/security:/netfilter/openSUSE_Factory</a>
-            </li>
-          </ul>
-      </li>
-      <li>If you run a <span class="strong">SuSE, Linux PPC</span>, <span class="strong">Trustix</span> or <span class="strong">TurboLinux</span>
-        distribution with a 2.4 or 2.6 kernel, you can use the <a
-          href="download.htm#Sites">standard RPM version</a> (note: the
-        RPM should also work with other distributions that store init
-        scripts in /etc/init.d and that include chkconfig or insserv).
-        If you find that it works in other cases, let <a
-          href="mailto:teastep@shorewall.net">me</a> know so that I can
-        mention them here (Note: the standard RPM is known to work on
-        Redhat, Fedora and Mandriva with issues ranging from trivial
-        (Redhat and Fedora) to moderate (Mandriva)). See the <a
-          href="Install.htm">Installation Instructions</a> if you have
-        problems installing the RPM.</li>
-      <li>
-        <a href="http://www.mandriva.com">Mandriva</a> users may
-          install Shorewall using the command 'urpmi shorewall' ('urmpi
-          shorewall6, etc.).
-      </li>
-      <li><a href="http://gentoo.org">Gentoo</a>
-        users can install Shorewall using the command 'emerge
-        shorewall'.
-      </li>
-      <li>
-        A Shorewall-lite package is available for
-        <span class="strong">OpenWRT</span> (Open firmware for Linksys®
-        WRT54G, etc.). You can <a href="http://kamikaze.openwrt.org/">download
-            it from this site</a>.
-      </li>
-      <li>
+     <li>
         jMCg provides a package for <span class="strong">Arch
         Linux.</span> You can <a
         href="http://aur.archlinux.org/packages.php?do_Details=1&amp;ID=1563&amp;O=0&amp;L=0&amp;C=0&amp;K=shorewall&amp;SB=n&amp;PP=25&amp;do_MyPackages=0">download
@@ -301,9 +254,8 @@ href="http://leaf.sourceforge.net/bering-uclibc/index.php?module=pagemaster&amp;
     <p>Use the sites below to download the <span class="strong">tarball</span>,
       the <span class="strong">documentation</span> and the
       <span class="strong">standard RPM</span> for
-      (<span class="strong">SUSE</span>, <span class="strong">Power PPC</span>,
-      <span class="strong">Trustix</span> and
-      <span class="strong">TurboLinux</span>).</p>
+      <span class="strong">SUSE (Beginning with Shorewall 5.0.10, the
+      RPMs assume that systemd is used)</span>.</p>
 
       <p>Packages are GPG signed, please <span class="strong">verify the
         integrity of the files</span> using our public key <a
