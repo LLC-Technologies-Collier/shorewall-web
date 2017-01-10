@@ -5,7 +5,6 @@
   <hr />
   <h4><a href="/Notices.html">Important Notices</a></h4>
   <hr />
-  <h4><a href="/News.htm">News</a></h4>
   <h4><a href="/download.htm">Download</a></h4>
   <h4><a href="/Documentation_Index.html">Documentation</a></h4>
   <h4><a href="/Development.html">Development</a></h4>
