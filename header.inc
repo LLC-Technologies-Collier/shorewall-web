@@ -1,7 +1,7 @@
 <div id="header">
   <div id="search-form">
     <form method="get"
-          action="http://www.google.com/search">
+          action="https://www.google.com/search">
           <p style="padding: 0; margin: 0;"> <input
           name="ie" value="UTF-8" type="hidden" /> <input
           name="oe" value="UTF-8" type="hidden" /> <input
