@@ -84,6 +84,7 @@
   <a href="/Shorewall_and_Routing.html">- Routing and Shorewall</a>
   <a href="/Multiple_Zones.html">- Routing on One Interface</a>
   <a href="/samba.htm">- Samba</a>
+  <a href="/SharedConfig.html">- Shared Shorewall/Shorewall6 Configuration</a>
   <a href="/Events.html">- Shorewall Events</a>
   <a href="/Shorewall-init.html">- Shorewall Init</a>
   <a href="/Shorewall-Lite.html">- Shorewall Lite</a>
