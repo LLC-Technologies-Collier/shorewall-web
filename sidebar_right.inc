@@ -3,8 +3,7 @@
   <hr />
   <h4><a href="/Documentation_Index.html#Frequent">Frequently Used Articles</a></h4>
   <a href="/FAQ.htm">- FAQs</a>
-  <a href="/Manpages.html">- IPv4 Manpages</a>
-  <a href="/Manpages6.html">- IPv6 Manpages</a>
+  <a href="/Manpages.html">- Manpages</a>
   <a href="/configuration_file_basics.htm">- Configuration File Basics</a>
   <a href="/GettingStarted.html">- Beginner Documentation</a>
   <a href="/troubleshoot.htm">- Troubleshooting</a>
@@ -56,7 +55,7 @@
   <a href="/shorewall_logging.html">- Logging</a>
   <a href="/Macros.html">- Macros</a>
   <a href="/MAC_Validation.html">- MAC Verification</a>
-  - Manpages (<a href="/Manpages.html" style="display: inline;">IPv4</a>) (<a href="/Manpages6.html" style="display: inline;">IPv6</a>)
+  <a href="/Manpages.html">- Manpages</a>
   <a href="/ManualChains.html">- Manual Chains</a>
   <a href="/two-interface.htm#SNAT">- Masquerading</a>
   <a href="/MultiISP.html">- Multiple Internet Connections from a Single Firewall</a>
