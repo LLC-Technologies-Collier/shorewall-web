@@ -531,7 +531,7 @@ This release includes all defect repair from releases up through
     - M or more matching packets to/from an address in the last N
       seconds?
 
-    See http://www.shorewall.net/Events.html for details and usage
+    See http://www.shorewall.org/Events.html for details and usage
     examples.
 
 4)  As part of adding event support, the CLI programs now support
@@ -553,7 +553,7 @@ This release includes all defect repair from releases up through
     form of automatic blacklisting when the number of connection
     attempts in a given period of time is exceeded.
 
-    See http://www.shorewall.net/Events.html for details.</pre>
+    See http://www.shorewall.org/Events.html for details.</pre>
     <h5>2013-06-28 Shorewall 4.5.18</h5>
     <pre>----------------------------------------------------------------------------
   I.  P R O B L E M S   C O R R E C T E D   I N   T H I S  R E L E A S E
@@ -1054,7 +1054,7 @@ This release includes all defect repair from releases up through
     'Yes' and 'No' (case-insensitive). 'Yes' is equivalent to
     'blackhole' for backward compatibility.
 
-    Please see http://www.shorewall.net/MultiISP.html#null_routing for
+    Please see http://www.shorewall.org/MultiISP.html#null_routing for
     details. That section was provided by Mr Dash Four.
 
 2)  The 'ifupdown' script installed by Shorewall-init is now
@@ -2466,7 +2466,7 @@ This release includes all defect repair from releases up through
     For an overview of Netfilter Helpers and Shorewall's support for
     dealing with them, see
 
-       http://www.shorewall.net/Helpers.html.
+       http://www.shorewall.org/Helpers.html.
 
     See
     
@@ -2927,7 +2927,7 @@ This release includes all defect repair from releases up through
     Example: ^[A1,A2]
 
     A listing of two-character country codes is available at
-    http://www.shorewall.net/ISO-3661.html.
+    http://www.shorewall.org/ISO-3661.html.
 
     Example rule - Drop email from Anonymous Proxies and Satellite
     	    	   Providers:
@@ -3230,7 +3230,7 @@ This release includes all defect repair from releases up through
 
 2)  It is now possible to conditionally include or omit configuration
     entries based on the settings of shell variables. See
-    http://www.shorewall.net/configuration_file_basics.htm#Conditional
+    http://www.shorewall.org/configuration_file_basics.htm#Conditional
     for details.
 
 3)  The MARK/CLASSIFY column in /etc/shorewall[6]/tcrules has been
@@ -3641,7 +3641,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     %eth0 expands to the IP address of the default gateway out of eth0.
 
     See
-    http://www.shorewall.net/configuration_file_basics.htm#Variables
+    http://www.shorewall.org/configuration_file_basics.htm#Variables
     for details.
 
 10) The 'update' command now omits non-default settings of
@@ -3756,7 +3756,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     /var/lib/shorewall[6][-lite]/interface.status files used by SWPING
     and by LSM.
 
-    See http://www.shorewall.net/MultiISP.html#load for additional
+    See http://www.shorewall.org/MultiISP.html#load for additional
     information.
 
     Example that sends 1/3 of the connections to the ComcastC provider
@@ -3840,7 +3840,7 @@ M I G R A T I O N   I S S U E S
 ----------------------------------------------------------------------------
 
 1)  If you are migrating from Shorewall 4.2.x or earlier, please see
-    http://www.shorewall.net/pub/shorewall/4.4/shorewall-4.4.27/releasenotes.txt
+    http://www.shorewall.org/pub/shorewall/4.4/shorewall-4.4.27/releasenotes.txt
 
 2)  The BLACKLIST section of the rules file has been eliminated. 
     If you have entries in that file section, you must move them to the
@@ -4070,7 +4070,7 @@ M I G R A T I O N   I S S U E S
     support the 'status' command.
 
 4)  This release formalizes the feature that has long been
-    documented at http://www.shorewall.net/PacketMarking.html#Values.
+    documented at http://www.shorewall.org/PacketMarking.html#Values.
 
     The WIDE_TC_MARKS and HIGH_ROUTE_MARKS options have traditionally
     been used to define the various fields in a packet/connection mark.
@@ -4111,7 +4111,7 @@ M I G R A T I O N   I S S U E S
     how Packet/Connection Marks are layed out. Their default values are
     derived from the settings of WIDE_TC_MARKS and HIGH_ROUTE_MARKS as
     shown in the table at
-    http://www.shorewall.net/PacketMarking.html#Values.
+    http://www.shorewall.org/PacketMarking.html#Values.
 
     The 'shorewall update' ('shorewall6 update') command will supply
     values for these options based on the settings of WIDE_TC_MARKS and
@@ -4211,7 +4211,7 @@ M I G R A T I O N   I S S U E S
     One final note; DNAT rules should be placed in the first traversal
     (net-&gt;bridge on input).
 
-    See http://www.shorewall.net/bridge-Shorewall-perl for a fuller
+    See http://www.shorewall.org/bridge-Shorewall-perl for a fuller
     example.
 
 6)  This release introduces optimization category 16. When this
@@ -4537,7 +4537,7 @@ M I G R A T I O N   I S S U E S
     /proc/net/nf_condition/. 
 
     See
-    http://www.shorewall.net/configuration_file_basics.htm#Switches
+    http://www.shorewall.org/configuration_file_basics.htm#Switches
     for details.
 
 4)  With the preceding change, the rules file now has 14 columns. That
@@ -4546,7 +4546,7 @@ M I G R A T I O N   I S S U E S
 
     To make that easier, Shorewall now allows you to specify columns
     using several (column-name,value) formats. See
-     http://www.shorewall.net/configuration_file_basics.htm#Pairs for
+     http://www.shorewall.org/configuration_file_basics.htm#Pairs for
     details.
 
 5)  The generated script will now use the iptables/ip6tables -S command
@@ -5672,7 +5672,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     - Debian Lenny
 
     Information about xtables-addons installation may be found at
-    http://www.shorewall.net/Dynamic.html#xtables-addons
+    http://www.shorewall.org/Dynamic.html#xtables-addons
 
     This feature required addition of the "ACCOUNT Target" capability
     so if you use a capabilities file, you will want to refresh it
@@ -5962,7 +5962,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     parameter value, use '--'.
     
     Parameter values are also available to extensions scripts. See
-    http://www.shorewall.net/Actions.html#Extension for more
+    http://www.shorewall.org/Actions.html#Extension for more
     information.</pre>
     <h5>2010-12-01 Shorewall 4.4.15</h5>
     <pre>----------------------------------------------------------------------------
@@ -6719,7 +6719,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     Linux-vserver host system and allows you to define zones that
     represent a set of Linux-vserver hosts.
 
-    See http://www.shorewall.net/Vserver.html for details.
+    See http://www.shorewall.org/Vserver.html for details.
 
 2)  A new FORWARD_CLEAR_MARK option has been added to shorewall.conf
     and shorewall6.conf. 
@@ -7379,7 +7379,7 @@ N E W   F E A T U R E S   I N   T H I S  R E L E A S E
     Shorewall will automatically assign a mark value.
 
 5)  Support for TPROXY has been added. See
-    http://www.shorewall.net/Shorewall_Squid_Usage.html#TPROXY.
+    http://www.shorewall.org/Shorewall_Squid_Usage.html#TPROXY.
 
 6)  Traditionally, Shorewall has loaded all modules that could possibly
     be needed twice; once in the compiler, and once when the generated
@@ -7514,7 +7514,7 @@ None.
 7)  It is now possible to enable a simplified traffic shaping
     facility by setting TC_ENABLED=Simple in shorewall.conf.
 
-    See http://www.shorewall.net/simple_traffic_shaping.html for
+    See http://www.shorewall.org/simple_traffic_shaping.html for
     details.
 
 8)  Previously, when TC_EXPERT=No, packets arriving through 'tracked'
