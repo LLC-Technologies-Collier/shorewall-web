@@ -1,7 +1,7 @@
 <div id="footer">
 
   <p>
-    <a href="copyright.htm">Copyright©&nbsp;2001-2019
+    <a href="copyright.htm">Copyright©&nbsp;2001-2020
     Thomas&nbsp;M.&nbsp;Eastep</a>
   </p>
   <p>
