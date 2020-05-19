@@ -30,38 +30,49 @@
 
     <h2><a id="Git"></a>Git</h2>
 
-    <p>Beginning with Shorewall 4.3, the Shorewall project has migrated from Subversion to Git. You may browse the <a href="http://gitlab.com/shorewall">Shorewall Git repository at Gitlab</a>. There are 5 repositories:</p>
+    <p>Beginning with Shorewall 4.3, the Shorewall project has migrated from Subversion to Git. You may browse the <a href="http://gitlab.com/shorewall">Shorewall Git repository at Gitlab</a>.</p>
+    <p>See also the <a href="https://gitlab.com/shorewall/tools/raw/master/files/shorewall-release-process.txt">README file located at the root directory of the tools repository</a>.</p>
+    <p>There are 6 repositories:</p>
 
     <ul>
-      <li>code -- main repository</li>
-      <li>release -- release documents and .spec files</li>
-      <li>tools -- build and web tools</li>
-      <li>debian -- Debian release files</li>
-      <li>web -- web site top-level files.</li>
-      <li>testing -- regression library.</li>
+	<li>code -- main repository<br>
+	    <label for="code">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/code.git" id="code" readonly><br>
+	</li>
+
+	<li>release -- release documents and spec files<br>
+	    <label for="release">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/release.git" id="release" readonly><br>
+	</li>
+
+	<li>testing -- regression library<br>
+	    <label for="testing">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/testing.git" id="testing" readonly><br>
+	</li>
+
+	<li>tools -- build and web tools<br>
+	    <label for="tools">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/tools.git" id="tools" readonly><br>
+	</li>
+
+	<li>debian -- Debian release files<br>
+	    <label for="debian">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/debian.git" id="debian" readonly><br>
+	</li>
+
+	<li>web -- web site top-level files<br>
+	    <label for="web">Clone URL:</label>
+	    <input type="url" value="https://gitlab.com/shorewall/web.git" id="web" readonly><br>
+	</li>
     </ul>
 
-    <p>The repositories at Sourceforge are now mirrored read-only repositories/<p>
-    <p>There is also a read-only repository at git.shorewall.org:</p>
-
-    <ul>
-      <li>git://git.shorewall.org/shorewall/code -- main
-	repository</li>
-      <li>git://git.shorewall.org/shorewall/release -- release
-	documents and .spec files</li>
-      <li>git://git.shorewall.org/shorewall/tools -- build and web
-	tools</li>
-      <li>git://git.shorewall.org/shorewall/web -- web site top-level
-	files</li>
-    </ul>
+    <p><strong>The repositories at Sourceforge are no longer maintained.</strong></p>
 
     <p>You should download and use the latest Git version only <span class="strong">at your own risk -- please do not attempt to install Shorewall from the Git components; you will end up with an incomplete and non-working installation.</span></p>
 
-    <p>If you want to build your own packages from the Git images, use the script found in tools/build/build50 (see <a href="Build.html">Build.html</a>).</p>
+    <p>If you want to build your own packages from the Git images, use the script found in tools/build/build (see the <a href="Build.html">Build article</a>).</p>
 
     <p>If you are looking for bug fixes for the current release, see <a href="download.htm#Updates">the Download Page.</a></p>
-
-    <p>To create your own copy of one of the repositories, click on the repository icon and copy/paste the displayed clone command.</p>
 
     <h2><a id="Subversion"></a>Subversion</h2>
 
