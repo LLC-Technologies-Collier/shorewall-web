@@ -6,7 +6,7 @@
   </p>
   <p>
     Please report errors on this site to
-    <a href="mailto:webmaster@shorewall.net?subject=Website%20Comments">the&nbsp;Webmaster</a>
+    <a href="mailto:webmaster@shorewall.org?subject=Website%20Comments">the&nbsp;Webmaster</a>
   </p>
   <p>Site design by <a href="http://www.connexer.com">Connexer Ltd.</a></p>
 </div>
