@@ -5,7 +5,7 @@
           <p style="padding: 0; margin: 0;"> <input
           name="ie" value="UTF-8" type="hidden" /> <input
           name="oe" value="UTF-8" type="hidden" /> <input
-          name="as_sitesearch" value="www.shorewall.org"
+          name="as_sitesearch" value="shorewall.org"
           type="hidden" />
     <input id="search-text" name="q" size="25" maxlength="255" value="" type="text" />
     <input id="submit-button" name="btnG" value="Site Search" type="submit" />
